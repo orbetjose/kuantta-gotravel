@@ -14,7 +14,7 @@ export const permissions = {
     usuarios: ["view", "create", "edit", "delete"],
     kuanttaDesk: ["view"],
     notas: ["view", "create", "edit"],
-  },
+  }, 
 
   ASESOR: {
     dashboard: ["view"],

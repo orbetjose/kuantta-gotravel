@@ -23,6 +23,7 @@ export default function TableFilters({
   placeholder,
   onReset
 }: TableFiltersProps) {
+  
   const [activeFiltros, setActiveFiltros] = useState(false);
 
   const updateFilter = (field: keyof TableFilterValues, value: string) => {

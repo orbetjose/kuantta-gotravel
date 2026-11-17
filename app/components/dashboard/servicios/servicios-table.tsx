@@ -109,7 +109,7 @@ export default function ServiciosTable({ tipo, role }: ServiciosTableProps) {
   const handleFiltersChange = (values: TableFilterValues) => {
     handleTableFiltersChange(values, setFilters, setPagination);
   };
-
+ 
   const resetFilters = () => {
     setFilters(initialFilters);
     setSearch("");
