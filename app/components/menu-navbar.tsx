@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useState } from "react";
 
@@ -13,9 +13,8 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="absolute md:fixed top-0 left-0 z-50 w-full ">        
+      <nav className="absolute top-0 left-0 z-50 w-full ">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
-          
           {/* Logo */}
           <a href="/" className="flex items-center">
             <img
@@ -26,20 +25,27 @@ export default function Navbar() {
           </a>
 
           {/* Desktop menu */}
-          <div className="hidden items-center gap-8 md:flex font-inter">
-            {links.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-bold text-white transition hover:text-primary-green"
-              >
-                {link.name}
-              </a>
-            ))}
+          <div className="hidden items-center md:flex flex-col font-inter gap-2 relative">
+            <div className=" gap-8 md:flex">
+              {links.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="text-sm font-bold text-white transition hover:text-primary-green"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </div>
+            <div className="absolute -bottom-12">
+              <span className="text-xs font-bold text-white border px-4 py-1 rounded-full">Plataforma SaaS para agencias de viajes</span>
+            </div>
+          </div>
 
+          <div className="hidden items-center gap-8 md:flex font-inter">
             <a
               href="/login"
-              className="rounded-lg bg-secondary-blue px-3 py-1.5 text-sm font-bold text-white transition hover:bg-primary-blue shadow-2xl"
+              className="rounded-lg bg-third-blue px-3 py-1.5 text-sm font-bold text-white shadow-2xl"
             >
               Solicitar demo
             </a>
@@ -78,12 +84,11 @@ export default function Navbar() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 right-0 z-70 h-full w-80 bg-primary-blue shadow-xl transition-transform duration-300 md:hidden ${
+        className={`fixed top-0 right-0 z-70 h-full w-80 bg-third-blue shadow-xl transition-transform duration-300 md:hidden ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex h-20 items-center justify-between border-b border-gray-200 px-6">
-          
           {/* Logo */}
           <img
             src="/assets/images/logo_kuantta.png"
@@ -130,7 +135,7 @@ export default function Navbar() {
           <a
             href="/login"
             onClick={() => setIsOpen(false)}
-            className="mt-8 rounded-lg bg-primary-green px-5 py-3 text-center font-bold text-white transition "
+            className="mt-8 rounded-lg bg-white px-5 py-3 text-center font-bold text-third-blue transition "
           >
             Solicitar demo
           </a>

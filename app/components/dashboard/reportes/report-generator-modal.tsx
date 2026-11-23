@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -7,9 +8,10 @@ import {
   FileSpreadsheet,
   FileText,
   CalendarDays,
+  LoaderCircle,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import {
+
+import type {
   ReportDefinition,
   ReportFilters,
   ReportFormat,
@@ -20,7 +22,7 @@ interface ReportGeneratorModalProps {
   report: ReportDefinition;
   filters: ReportFilters;
   onClose: () => void;
-  onGenerate: (payload: GenerateReportPayload) => void;
+  onGenerate: (payload: GenerateReportPayload) => Promise<void>;
 }
 
 export default function ReportGeneratorModal({
@@ -30,13 +32,28 @@ export default function ReportGeneratorModal({
   onGenerate,
 }: ReportGeneratorModalProps) {
   const [format, setFormat] = useState<ReportFormat>("xlsx");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleGenerate = () => {
-    onGenerate({
-      report: report.id,
-      filters,
-      format,
-    });
+  const handleGenerate = async () => {
+    setIsGenerating(true);
+    setError(null);
+
+    try {
+      await onGenerate({
+        report: report.id,
+        filters,
+        format,
+      });
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "No fue posible generar el reporte.",
+      );
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const dateFrom = filters.fechaDesde
@@ -50,11 +67,12 @@ export default function ReportGeneratorModal({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onClick={onClose}
+      onClick={isGenerating ? undefined : onClose}
     >
       <div
         className="w-full max-w-lg rounded-2xl bg-white shadow-xl"
         onClick={(e) => e.stopPropagation()}
+        aria-busy={isGenerating}
       >
         {/* Header */}
         <div className="flex items-start justify-between border-b border-gray-200 p-5">
@@ -70,7 +88,8 @@ export default function ReportGeneratorModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            disabled={isGenerating}
+            className="rounded-lg p-2 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 disabled:opacity-50"
             aria-label="Cerrar modal"
           >
             <X size={20} />
@@ -118,11 +137,11 @@ export default function ReportGeneratorModal({
             </span>
 
             <div className="grid grid-cols-2 gap-3">
-              {/* Excel */}
               <button
                 type="button"
+                disabled={isGenerating}
                 onClick={() => setFormat("xlsx")}
-                className={`flex flex-col items-start gap-3 rounded-xl border p-4 text-left transition-all ${
+                className={`flex flex-col items-start gap-3 rounded-xl border p-4 text-left transition-all disabled:opacity-50 ${
                   format === "xlsx"
                     ? "border-primary bg-primary/5"
                     : "border-gray-200 hover:border-gray-300"
@@ -140,11 +159,11 @@ export default function ReportGeneratorModal({
                 </div>
               </button>
 
-              {/* CSV */}
               <button
                 type="button"
+                disabled={isGenerating}
                 onClick={() => setFormat("csv")}
-                className={`flex flex-col items-start gap-3 rounded-xl border p-4 text-left transition-all ${
+                className={`flex flex-col items-start gap-3 rounded-xl border p-4 text-left transition-all disabled:opacity-50 ${
                   format === "csv"
                     ? "border-primary bg-primary/5"
                     : "border-gray-200 hover:border-gray-300"
@@ -163,6 +182,16 @@ export default function ReportGeneratorModal({
               </button>
             </div>
           </div>
+
+          {/* Error */}
+          {error && (
+            <div
+              role="alert"
+              className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+            >
+              {error}
+            </div>
+          )}
         </div>
 
         {/* Footer */}
@@ -170,7 +199,8 @@ export default function ReportGeneratorModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-10 rounded-lg border border-gray-300 px-4 font-inter text-sm font-semibold text-fifth-gray transition-colors hover:bg-gray-50"
+            disabled={isGenerating}
+            className="h-10 rounded-lg border border-gray-300 px-4 font-inter text-sm font-semibold text-fifth-gray transition-colors hover:bg-gray-50 disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -178,10 +208,20 @@ export default function ReportGeneratorModal({
           <button
             type="button"
             onClick={handleGenerate}
-            className="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 font-inter text-sm font-semibold text-white transition-colors hover:opacity-90 bg-primary-blue"
+            disabled={isGenerating}
+            className="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 font-inter text-sm font-semibold text-white transition-colors hover:opacity-90 bg-primary-blue disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <Download size={17} />
-            Generar reporte
+            {isGenerating ? (
+              <>
+                <LoaderCircle size={17} className="animate-spin" />
+                Generando...
+              </>
+            ) : (
+              <>
+                <Download size={17} />
+                Generar reporte
+              </>
+            )}
           </button>
         </div>
       </div>

@@ -1,11 +1,9 @@
 import type { LucideIcon } from "lucide-react";
 
-
 export type ReportFilters = {
   fechaDesde: string;
   fechaHasta: string;
 }
-
 export type ReportFormat = "xlsx" | "csv";
 
 export type ReportDefinition = {

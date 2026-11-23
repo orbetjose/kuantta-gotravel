@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${poppinsFont.variable} ${interFont.variable}  h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col md:overflow-hidden">
+      <body className="">
         {children}
       </body>
     </html>

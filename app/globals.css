@@ -10,6 +10,16 @@
 
   --color-primary-blue: #1d2c4e;
   --color-secondary-blue: #00B5CE;
+  --color-third-blue: #002980;
+  --color-fourth-blue: #0081e8;
+  --color-fifth-blue: #00b6d0;
+  --color-sixth-blue: #03e0ff;
+  --color-seventh-blue: #00e2fd;
+  --color-eighth-blue: #002d7d;
+
+  
+
+  
 
   --color-primary-gray: #d8d8d8;
   --color-secondary-gray: #9e9e9e;
@@ -26,6 +36,10 @@
 
 .bg-body {
     background-image: url('/assets/images/bg-home.png');
+}
+
+.bg-features {
+    background-image: url('/assets/images/bg-features.png');
 }
 
 .bg-sidebar {
