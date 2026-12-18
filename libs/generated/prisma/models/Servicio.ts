@@ -31,7 +31,6 @@ export type ServicioAvgAggregateOutputType = {
   clienteId: number | null
   proveedorId: number | null
   pasajeroId: number | null
-  creditoAgencia: number | null
 }
 
 export type ServicioSumAggregateOutputType = {
@@ -39,7 +38,6 @@ export type ServicioSumAggregateOutputType = {
   clienteId: number | null
   proveedorId: number | null
   pasajeroId: number | null
-  creditoAgencia: number | null
 }
 
 export type ServicioMinAggregateOutputType = {
@@ -54,12 +52,13 @@ export type ServicioMinAggregateOutputType = {
   facturaProveedorUrl: string | null
   facturaGoTravelUrl: string | null
   soporteTiqueteElectronicoUrl: string | null
+  soportePagoUrl: string | null
   observaciones: string | null
   formaPago: $Enums.TipoPago | null
   tipoCash: $Enums.TipoCash | null
   numeroTarjeta: string | null
   numeroAprobacion: string | null
-  creditoAgencia: number | null
+  fechaPagoCreditoAgencia: Date | null
   comprobantePagoUrl: string | null
   proyectoFCDS: string | null
   ceCos: string | null
@@ -89,12 +88,13 @@ export type ServicioMaxAggregateOutputType = {
   facturaProveedorUrl: string | null
   facturaGoTravelUrl: string | null
   soporteTiqueteElectronicoUrl: string | null
+  soportePagoUrl: string | null
   observaciones: string | null
   formaPago: $Enums.TipoPago | null
   tipoCash: $Enums.TipoCash | null
   numeroTarjeta: string | null
   numeroAprobacion: string | null
-  creditoAgencia: number | null
+  fechaPagoCreditoAgencia: Date | null
   comprobantePagoUrl: string | null
   proyectoFCDS: string | null
   ceCos: string | null
@@ -124,12 +124,13 @@ export type ServicioCountAggregateOutputType = {
   facturaProveedorUrl: number
   facturaGoTravelUrl: number
   soporteTiqueteElectronicoUrl: number
+  soportePagoUrl: number
   observaciones: number
   formaPago: number
   tipoCash: number
   numeroTarjeta: number
   numeroAprobacion: number
-  creditoAgencia: number
+  fechaPagoCreditoAgencia: number
   comprobantePagoUrl: number
   proyectoFCDS: number
   ceCos: number
@@ -154,7 +155,6 @@ export type ServicioAvgAggregateInputType = {
   clienteId?: true
   proveedorId?: true
   pasajeroId?: true
-  creditoAgencia?: true
 }
 
 export type ServicioSumAggregateInputType = {
@@ -162,7 +162,6 @@ export type ServicioSumAggregateInputType = {
   clienteId?: true
   proveedorId?: true
   pasajeroId?: true
-  creditoAgencia?: true
 }
 
 export type ServicioMinAggregateInputType = {
@@ -177,12 +176,13 @@ export type ServicioMinAggregateInputType = {
   facturaProveedorUrl?: true
   facturaGoTravelUrl?: true
   soporteTiqueteElectronicoUrl?: true
+  soportePagoUrl?: true
   observaciones?: true
   formaPago?: true
   tipoCash?: true
   numeroTarjeta?: true
   numeroAprobacion?: true
-  creditoAgencia?: true
+  fechaPagoCreditoAgencia?: true
   comprobantePagoUrl?: true
   proyectoFCDS?: true
   ceCos?: true
@@ -212,12 +212,13 @@ export type ServicioMaxAggregateInputType = {
   facturaProveedorUrl?: true
   facturaGoTravelUrl?: true
   soporteTiqueteElectronicoUrl?: true
+  soportePagoUrl?: true
   observaciones?: true
   formaPago?: true
   tipoCash?: true
   numeroTarjeta?: true
   numeroAprobacion?: true
-  creditoAgencia?: true
+  fechaPagoCreditoAgencia?: true
   comprobantePagoUrl?: true
   proyectoFCDS?: true
   ceCos?: true
@@ -247,12 +248,13 @@ export type ServicioCountAggregateInputType = {
   facturaProveedorUrl?: true
   facturaGoTravelUrl?: true
   soporteTiqueteElectronicoUrl?: true
+  soportePagoUrl?: true
   observaciones?: true
   formaPago?: true
   tipoCash?: true
   numeroTarjeta?: true
   numeroAprobacion?: true
-  creditoAgencia?: true
+  fechaPagoCreditoAgencia?: true
   comprobantePagoUrl?: true
   proyectoFCDS?: true
   ceCos?: true
@@ -369,12 +371,13 @@ export type ServicioGroupByOutputType = {
   facturaProveedorUrl: string | null
   facturaGoTravelUrl: string | null
   soporteTiqueteElectronicoUrl: string | null
+  soportePagoUrl: string | null
   observaciones: string | null
   formaPago: $Enums.TipoPago
   tipoCash: $Enums.TipoCash | null
   numeroTarjeta: string | null
   numeroAprobacion: string | null
-  creditoAgencia: number | null
+  fechaPagoCreditoAgencia: Date | null
   comprobantePagoUrl: string | null
   proyectoFCDS: string | null
   ceCos: string | null
@@ -427,12 +430,13 @@ export type ServicioWhereInput = {
   facturaProveedorUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   facturaGoTravelUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   soporteTiqueteElectronicoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
+  soportePagoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   observaciones?: Prisma.StringNullableFilter<"Servicio"> | string | null
   formaPago?: Prisma.EnumTipoPagoFilter<"Servicio"> | $Enums.TipoPago
   tipoCash?: Prisma.EnumTipoCashNullableFilter<"Servicio"> | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.StringNullableFilter<"Servicio"> | string | null
   numeroAprobacion?: Prisma.StringNullableFilter<"Servicio"> | string | null
-  creditoAgencia?: Prisma.IntNullableFilter<"Servicio"> | number | null
+  fechaPagoCreditoAgencia?: Prisma.DateTimeNullableFilter<"Servicio"> | Date | string | null
   comprobantePagoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   proyectoFCDS?: Prisma.StringNullableFilter<"Servicio"> | string | null
   ceCos?: Prisma.StringNullableFilter<"Servicio"> | string | null
@@ -469,12 +473,13 @@ export type ServicioOrderByWithRelationInput = {
   facturaProveedorUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   facturaGoTravelUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   soporteTiqueteElectronicoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  soportePagoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   observaciones?: Prisma.SortOrderInput | Prisma.SortOrder
   formaPago?: Prisma.SortOrder
   tipoCash?: Prisma.SortOrderInput | Prisma.SortOrder
   numeroTarjeta?: Prisma.SortOrderInput | Prisma.SortOrder
   numeroAprobacion?: Prisma.SortOrderInput | Prisma.SortOrder
-  creditoAgencia?: Prisma.SortOrderInput | Prisma.SortOrder
+  fechaPagoCreditoAgencia?: Prisma.SortOrderInput | Prisma.SortOrder
   comprobantePagoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   proyectoFCDS?: Prisma.SortOrderInput | Prisma.SortOrder
   ceCos?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -515,12 +520,13 @@ export type ServicioWhereUniqueInput = Prisma.AtLeast<{
   facturaProveedorUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   facturaGoTravelUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   soporteTiqueteElectronicoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
+  soportePagoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   observaciones?: Prisma.StringNullableFilter<"Servicio"> | string | null
   formaPago?: Prisma.EnumTipoPagoFilter<"Servicio"> | $Enums.TipoPago
   tipoCash?: Prisma.EnumTipoCashNullableFilter<"Servicio"> | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.StringNullableFilter<"Servicio"> | string | null
   numeroAprobacion?: Prisma.StringNullableFilter<"Servicio"> | string | null
-  creditoAgencia?: Prisma.IntNullableFilter<"Servicio"> | number | null
+  fechaPagoCreditoAgencia?: Prisma.DateTimeNullableFilter<"Servicio"> | Date | string | null
   comprobantePagoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   proyectoFCDS?: Prisma.StringNullableFilter<"Servicio"> | string | null
   ceCos?: Prisma.StringNullableFilter<"Servicio"> | string | null
@@ -556,12 +562,13 @@ export type ServicioOrderByWithAggregationInput = {
   facturaProveedorUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   facturaGoTravelUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   soporteTiqueteElectronicoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  soportePagoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   observaciones?: Prisma.SortOrderInput | Prisma.SortOrder
   formaPago?: Prisma.SortOrder
   tipoCash?: Prisma.SortOrderInput | Prisma.SortOrder
   numeroTarjeta?: Prisma.SortOrderInput | Prisma.SortOrder
   numeroAprobacion?: Prisma.SortOrderInput | Prisma.SortOrder
-  creditoAgencia?: Prisma.SortOrderInput | Prisma.SortOrder
+  fechaPagoCreditoAgencia?: Prisma.SortOrderInput | Prisma.SortOrder
   comprobantePagoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   proyectoFCDS?: Prisma.SortOrderInput | Prisma.SortOrder
   ceCos?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -599,12 +606,13 @@ export type ServicioScalarWhereWithAggregatesInput = {
   facturaProveedorUrl?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
   facturaGoTravelUrl?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
   soporteTiqueteElectronicoUrl?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
+  soportePagoUrl?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
   observaciones?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
   formaPago?: Prisma.EnumTipoPagoWithAggregatesFilter<"Servicio"> | $Enums.TipoPago
   tipoCash?: Prisma.EnumTipoCashNullableWithAggregatesFilter<"Servicio"> | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
   numeroAprobacion?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
-  creditoAgencia?: Prisma.IntNullableWithAggregatesFilter<"Servicio"> | number | null
+  fechaPagoCreditoAgencia?: Prisma.DateTimeNullableWithAggregatesFilter<"Servicio"> | Date | string | null
   comprobantePagoUrl?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
   proyectoFCDS?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
   ceCos?: Prisma.StringNullableWithAggregatesFilter<"Servicio"> | string | null
@@ -630,12 +638,13 @@ export type ServicioCreateInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -670,12 +679,13 @@ export type ServicioUncheckedCreateInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -703,12 +713,13 @@ export type ServicioUpdateInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -743,12 +754,13 @@ export type ServicioUncheckedUpdateInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -780,12 +792,13 @@ export type ServicioCreateManyInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -811,12 +824,13 @@ export type ServicioUpdateManyMutationInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -844,12 +858,13 @@ export type ServicioUncheckedUpdateManyInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -889,12 +904,13 @@ export type ServicioCountOrderByAggregateInput = {
   facturaProveedorUrl?: Prisma.SortOrder
   facturaGoTravelUrl?: Prisma.SortOrder
   soporteTiqueteElectronicoUrl?: Prisma.SortOrder
+  soportePagoUrl?: Prisma.SortOrder
   observaciones?: Prisma.SortOrder
   formaPago?: Prisma.SortOrder
   tipoCash?: Prisma.SortOrder
   numeroTarjeta?: Prisma.SortOrder
   numeroAprobacion?: Prisma.SortOrder
-  creditoAgencia?: Prisma.SortOrder
+  fechaPagoCreditoAgencia?: Prisma.SortOrder
   comprobantePagoUrl?: Prisma.SortOrder
   proyectoFCDS?: Prisma.SortOrder
   ceCos?: Prisma.SortOrder
@@ -917,7 +933,6 @@ export type ServicioAvgOrderByAggregateInput = {
   clienteId?: Prisma.SortOrder
   proveedorId?: Prisma.SortOrder
   pasajeroId?: Prisma.SortOrder
-  creditoAgencia?: Prisma.SortOrder
 }
 
 export type ServicioMaxOrderByAggregateInput = {
@@ -932,12 +947,13 @@ export type ServicioMaxOrderByAggregateInput = {
   facturaProveedorUrl?: Prisma.SortOrder
   facturaGoTravelUrl?: Prisma.SortOrder
   soporteTiqueteElectronicoUrl?: Prisma.SortOrder
+  soportePagoUrl?: Prisma.SortOrder
   observaciones?: Prisma.SortOrder
   formaPago?: Prisma.SortOrder
   tipoCash?: Prisma.SortOrder
   numeroTarjeta?: Prisma.SortOrder
   numeroAprobacion?: Prisma.SortOrder
-  creditoAgencia?: Prisma.SortOrder
+  fechaPagoCreditoAgencia?: Prisma.SortOrder
   comprobantePagoUrl?: Prisma.SortOrder
   proyectoFCDS?: Prisma.SortOrder
   ceCos?: Prisma.SortOrder
@@ -967,12 +983,13 @@ export type ServicioMinOrderByAggregateInput = {
   facturaProveedorUrl?: Prisma.SortOrder
   facturaGoTravelUrl?: Prisma.SortOrder
   soporteTiqueteElectronicoUrl?: Prisma.SortOrder
+  soportePagoUrl?: Prisma.SortOrder
   observaciones?: Prisma.SortOrder
   formaPago?: Prisma.SortOrder
   tipoCash?: Prisma.SortOrder
   numeroTarjeta?: Prisma.SortOrder
   numeroAprobacion?: Prisma.SortOrder
-  creditoAgencia?: Prisma.SortOrder
+  fechaPagoCreditoAgencia?: Prisma.SortOrder
   comprobantePagoUrl?: Prisma.SortOrder
   proyectoFCDS?: Prisma.SortOrder
   ceCos?: Prisma.SortOrder
@@ -995,7 +1012,6 @@ export type ServicioSumOrderByAggregateInput = {
   clienteId?: Prisma.SortOrder
   proveedorId?: Prisma.SortOrder
   pasajeroId?: Prisma.SortOrder
-  creditoAgencia?: Prisma.SortOrder
 }
 
 export type ServicioScalarRelationFilter = {
@@ -1269,12 +1285,13 @@ export type ServicioCreateWithoutCreadoPorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1308,12 +1325,13 @@ export type ServicioUncheckedCreateWithoutCreadoPorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1350,12 +1368,13 @@ export type ServicioCreateWithoutFacturadoPorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1389,12 +1408,13 @@ export type ServicioUncheckedCreateWithoutFacturadoPorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1454,12 +1474,13 @@ export type ServicioScalarWhereInput = {
   facturaProveedorUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   facturaGoTravelUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   soporteTiqueteElectronicoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
+  soportePagoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   observaciones?: Prisma.StringNullableFilter<"Servicio"> | string | null
   formaPago?: Prisma.EnumTipoPagoFilter<"Servicio"> | $Enums.TipoPago
   tipoCash?: Prisma.EnumTipoCashNullableFilter<"Servicio"> | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.StringNullableFilter<"Servicio"> | string | null
   numeroAprobacion?: Prisma.StringNullableFilter<"Servicio"> | string | null
-  creditoAgencia?: Prisma.IntNullableFilter<"Servicio"> | number | null
+  fechaPagoCreditoAgencia?: Prisma.DateTimeNullableFilter<"Servicio"> | Date | string | null
   comprobantePagoUrl?: Prisma.StringNullableFilter<"Servicio"> | string | null
   proyectoFCDS?: Prisma.StringNullableFilter<"Servicio"> | string | null
   ceCos?: Prisma.StringNullableFilter<"Servicio"> | string | null
@@ -1501,12 +1522,13 @@ export type ServicioCreateWithoutClienteInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1539,12 +1561,13 @@ export type ServicioUncheckedCreateWithoutClienteInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1598,12 +1621,13 @@ export type ServicioCreateWithoutPasajeroInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1636,12 +1660,13 @@ export type ServicioUncheckedCreateWithoutPasajeroInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1695,12 +1720,13 @@ export type ServicioCreateWithoutDetalleServicioInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1734,12 +1760,13 @@ export type ServicioUncheckedCreateWithoutDetalleServicioInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1782,12 +1809,13 @@ export type ServicioUpdateWithoutDetalleServicioInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1821,12 +1849,13 @@ export type ServicioUncheckedUpdateWithoutDetalleServicioInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1853,12 +1882,13 @@ export type ServicioCreateWithoutTiqueteInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1892,12 +1922,13 @@ export type ServicioUncheckedCreateWithoutTiqueteInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -1940,12 +1971,13 @@ export type ServicioUpdateWithoutTiqueteInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1979,12 +2011,13 @@ export type ServicioUncheckedUpdateWithoutTiqueteInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2011,12 +2044,13 @@ export type ServicioCreateWithoutProveedorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -2049,12 +2083,13 @@ export type ServicioUncheckedCreateWithoutProveedorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -2112,12 +2147,13 @@ export type ServicioCreateManyCreadoPorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -2146,12 +2182,13 @@ export type ServicioCreateManyFacturadoPorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -2176,12 +2213,13 @@ export type ServicioUpdateWithoutCreadoPorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2215,12 +2253,13 @@ export type ServicioUncheckedUpdateWithoutCreadoPorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2251,12 +2290,13 @@ export type ServicioUncheckedUpdateManyWithoutCreadoPorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2281,12 +2321,13 @@ export type ServicioUpdateWithoutFacturadoPorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2320,12 +2361,13 @@ export type ServicioUncheckedUpdateWithoutFacturadoPorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2356,12 +2398,13 @@ export type ServicioUncheckedUpdateManyWithoutFacturadoPorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2389,12 +2432,13 @@ export type ServicioCreateManyClienteInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -2420,12 +2464,13 @@ export type ServicioUpdateWithoutClienteInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2458,12 +2503,13 @@ export type ServicioUncheckedUpdateWithoutClienteInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2494,12 +2540,13 @@ export type ServicioUncheckedUpdateManyWithoutClienteInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2528,12 +2575,13 @@ export type ServicioCreateManyPasajeroInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -2559,12 +2607,13 @@ export type ServicioUpdateWithoutPasajeroInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2597,12 +2646,13 @@ export type ServicioUncheckedUpdateWithoutPasajeroInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2633,12 +2683,13 @@ export type ServicioUncheckedUpdateManyWithoutPasajeroInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2667,12 +2718,13 @@ export type ServicioCreateManyProveedorInput = {
   facturaProveedorUrl?: string | null
   facturaGoTravelUrl?: string | null
   soporteTiqueteElectronicoUrl?: string | null
+  soportePagoUrl?: string | null
   observaciones?: string | null
   formaPago: $Enums.TipoPago
   tipoCash?: $Enums.TipoCash | null
   numeroTarjeta?: string | null
   numeroAprobacion?: string | null
-  creditoAgencia?: number | null
+  fechaPagoCreditoAgencia?: Date | string | null
   comprobantePagoUrl?: string | null
   proyectoFCDS?: string | null
   ceCos?: string | null
@@ -2698,12 +2750,13 @@ export type ServicioUpdateWithoutProveedorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2736,12 +2789,13 @@ export type ServicioUncheckedUpdateWithoutProveedorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2772,12 +2826,13 @@ export type ServicioUncheckedUpdateManyWithoutProveedorInput = {
   facturaProveedorUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   facturaGoTravelUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   soporteTiqueteElectronicoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  soportePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   observaciones?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   formaPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
   tipoCash?: Prisma.NullableEnumTipoCashFieldUpdateOperationsInput | $Enums.TipoCash | null
   numeroTarjeta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   numeroAprobacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  creditoAgencia?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  fechaPagoCreditoAgencia?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   comprobantePagoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proyectoFCDS?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ceCos?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2809,12 +2864,13 @@ export type ServicioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   facturaProveedorUrl?: boolean
   facturaGoTravelUrl?: boolean
   soporteTiqueteElectronicoUrl?: boolean
+  soportePagoUrl?: boolean
   observaciones?: boolean
   formaPago?: boolean
   tipoCash?: boolean
   numeroTarjeta?: boolean
   numeroAprobacion?: boolean
-  creditoAgencia?: boolean
+  fechaPagoCreditoAgencia?: boolean
   comprobantePagoUrl?: boolean
   proyectoFCDS?: boolean
   ceCos?: boolean
@@ -2851,12 +2907,13 @@ export type ServicioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   facturaProveedorUrl?: boolean
   facturaGoTravelUrl?: boolean
   soporteTiqueteElectronicoUrl?: boolean
+  soportePagoUrl?: boolean
   observaciones?: boolean
   formaPago?: boolean
   tipoCash?: boolean
   numeroTarjeta?: boolean
   numeroAprobacion?: boolean
-  creditoAgencia?: boolean
+  fechaPagoCreditoAgencia?: boolean
   comprobantePagoUrl?: boolean
   proyectoFCDS?: boolean
   ceCos?: boolean
@@ -2891,12 +2948,13 @@ export type ServicioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   facturaProveedorUrl?: boolean
   facturaGoTravelUrl?: boolean
   soporteTiqueteElectronicoUrl?: boolean
+  soportePagoUrl?: boolean
   observaciones?: boolean
   formaPago?: boolean
   tipoCash?: boolean
   numeroTarjeta?: boolean
   numeroAprobacion?: boolean
-  creditoAgencia?: boolean
+  fechaPagoCreditoAgencia?: boolean
   comprobantePagoUrl?: boolean
   proyectoFCDS?: boolean
   ceCos?: boolean
@@ -2931,12 +2989,13 @@ export type ServicioSelectScalar = {
   facturaProveedorUrl?: boolean
   facturaGoTravelUrl?: boolean
   soporteTiqueteElectronicoUrl?: boolean
+  soportePagoUrl?: boolean
   observaciones?: boolean
   formaPago?: boolean
   tipoCash?: boolean
   numeroTarjeta?: boolean
   numeroAprobacion?: boolean
-  creditoAgencia?: boolean
+  fechaPagoCreditoAgencia?: boolean
   comprobantePagoUrl?: boolean
   proyectoFCDS?: boolean
   ceCos?: boolean
@@ -2954,7 +3013,7 @@ export type ServicioSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ServicioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clienteId" | "proveedorId" | "pasajeroId" | "tipo" | "estado" | "fechaEmision" | "fechaSolicitud" | "facturaProveedorUrl" | "facturaGoTravelUrl" | "soporteTiqueteElectronicoUrl" | "observaciones" | "formaPago" | "tipoCash" | "numeroTarjeta" | "numeroAprobacion" | "creditoAgencia" | "comprobantePagoUrl" | "proyectoFCDS" | "ceCos" | "vencimientoFacturaProveedor" | "pagadoProveedor" | "fechaPagoProveedor" | "fechaPagoCliente" | "pagadoCliente" | "creadoPorId" | "facturadoPorId" | "fechaFacturacion" | "motivoDevolucion" | "uuid" | "createdAt" | "updatedAt", ExtArgs["result"]["servicio"]>
+export type ServicioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clienteId" | "proveedorId" | "pasajeroId" | "tipo" | "estado" | "fechaEmision" | "fechaSolicitud" | "facturaProveedorUrl" | "facturaGoTravelUrl" | "soporteTiqueteElectronicoUrl" | "soportePagoUrl" | "observaciones" | "formaPago" | "tipoCash" | "numeroTarjeta" | "numeroAprobacion" | "fechaPagoCreditoAgencia" | "comprobantePagoUrl" | "proyectoFCDS" | "ceCos" | "vencimientoFacturaProveedor" | "pagadoProveedor" | "fechaPagoProveedor" | "fechaPagoCliente" | "pagadoCliente" | "creadoPorId" | "facturadoPorId" | "fechaFacturacion" | "motivoDevolucion" | "uuid" | "createdAt" | "updatedAt", ExtArgs["result"]["servicio"]>
 export type ServicioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cliente?: boolean | Prisma.ClienteDefaultArgs<ExtArgs>
   proveedor?: boolean | Prisma.Servicio$proveedorArgs<ExtArgs>
@@ -3002,12 +3061,13 @@ export type $ServicioPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     facturaProveedorUrl: string | null
     facturaGoTravelUrl: string | null
     soporteTiqueteElectronicoUrl: string | null
+    soportePagoUrl: string | null
     observaciones: string | null
     formaPago: $Enums.TipoPago
     tipoCash: $Enums.TipoCash | null
     numeroTarjeta: string | null
     numeroAprobacion: string | null
-    creditoAgencia: number | null
+    fechaPagoCreditoAgencia: Date | null
     comprobantePagoUrl: string | null
     proyectoFCDS: string | null
     ceCos: string | null
@@ -3464,12 +3524,13 @@ export interface ServicioFieldRefs {
   readonly facturaProveedorUrl: Prisma.FieldRef<"Servicio", 'String'>
   readonly facturaGoTravelUrl: Prisma.FieldRef<"Servicio", 'String'>
   readonly soporteTiqueteElectronicoUrl: Prisma.FieldRef<"Servicio", 'String'>
+  readonly soportePagoUrl: Prisma.FieldRef<"Servicio", 'String'>
   readonly observaciones: Prisma.FieldRef<"Servicio", 'String'>
   readonly formaPago: Prisma.FieldRef<"Servicio", 'TipoPago'>
   readonly tipoCash: Prisma.FieldRef<"Servicio", 'TipoCash'>
   readonly numeroTarjeta: Prisma.FieldRef<"Servicio", 'String'>
   readonly numeroAprobacion: Prisma.FieldRef<"Servicio", 'String'>
-  readonly creditoAgencia: Prisma.FieldRef<"Servicio", 'Int'>
+  readonly fechaPagoCreditoAgencia: Prisma.FieldRef<"Servicio", 'DateTime'>
   readonly comprobantePagoUrl: Prisma.FieldRef<"Servicio", 'String'>
   readonly proyectoFCDS: Prisma.FieldRef<"Servicio", 'String'>
   readonly ceCos: Prisma.FieldRef<"Servicio", 'String'>

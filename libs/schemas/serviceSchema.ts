@@ -37,6 +37,7 @@ export const serviceSchema = z
     facturaProveedorUrl: z.instanceof(File).optional(),
     facturaGoTravelUrl: z.instanceof(File).optional(),
     soporteTiqueteElectronicoUrl: z.instanceof(File).optional(),
+    soportePagoUrl: z.instanceof(File).optional(),
     comprobantePagoUrl: z
       .instanceof(File)
       .refine(
@@ -58,7 +59,7 @@ export const serviceSchema = z
     tipoCash: z.enum(["EFECTIVO", "TRANSFERENCIA"]).optional(),
     numeroTarjeta: z.string().optional(),
     numeroAprobacion: z.string().optional(),
-    creditoAgencia: z.number().optional(),
+    fechaPagoCreditoAgencia: z.string().optional(),
 
     // Administración
     proyectoFCDS: z.string().optional(),
@@ -85,6 +86,9 @@ export const serviceSchema = z
 
     tarifaNeta: z.number().min(0, "La tarifa no puede ser negativa"),
     ivaTarifa: z.number().min(0, "El IVA no puede ser negativo"),
+    tipoHospedaje: z.enum(["NACIONAL", "INTERNACIONAL"]).optional(),
+
+    feeAgencia: z.number().min(0, "El fee agencia no puede ser negativo"),
 
     feePagoTarjetaCredito: z.number().min(0, "El fee no puede ser negativo"),
 
@@ -155,20 +159,23 @@ export const serviceSchema = z
     if (
       (data.formaPago === "CASH" || data.formaPago === "OTROS") &&
       data.tipoCash === "TRANSFERENCIA" &&
-      !data.soporteTiqueteElectronicoUrl
+      !data.comprobantePagoUrl
     ) {
       ctx.addIssue({
         code: "custom",
         message: "Adjunta el comprobante de transferencia",
-        path: ["comprobanteTransferencia"],
+        path: ["comprobantePagoUrl"],
       });
     }
 
-    if (data.formaPago === "CREDITO_AGENCIA" && !data.creditoAgencia) {
+    if (
+      data.formaPago === "CREDITO_AGENCIA" &&
+      !data.fechaPagoCreditoAgencia?.trim()
+    ) {
       ctx.addIssue({
         code: "custom",
-        path: ["creditoAgencia"],
-        message: "Selecciona el plazo del crédito.",
+        message: "Selecciona la fecha de pago del tiquete",
+        path: ["fechaPagoCreditoAgencia"],
       });
     }
 

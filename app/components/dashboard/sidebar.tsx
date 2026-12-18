@@ -167,12 +167,7 @@ const menuItems: MenuItem[] = [
         resource: "pasajeros",
         action: "view",
       },
-      {
-        label: "Rutas",
-        href: "/dashboard/rutas/",
-        resource: "rutas",
-        action: "view",
-      },
+
     ],
   },
   {
@@ -322,7 +317,7 @@ export default function Sidebar({ role }: SidebarProps) {
               <span className="text-3xl font-bold text-white">K</span>
             ) : (
               <img
-                className="h-14"
+                className="h-14 object-contain"
                 src="/assets/images/logo_kuantta.png"
                 alt="Kuantta"
               />

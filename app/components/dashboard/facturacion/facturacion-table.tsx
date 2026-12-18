@@ -26,7 +26,7 @@ export default function FacturacionTable({ role }: Props) {
     fechaHasta: "",
     tipo: "",
     estado: "",
-    creditoAgencia: "",
+    fechaPagoCreditoAgencia: "",
   };
   const [servicios, setServicios] = useState<Servicios[]>([]);
   const [pagination, setPagination] = useState<PaginationType>({

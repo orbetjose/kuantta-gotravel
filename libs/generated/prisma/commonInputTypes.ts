@@ -366,6 +366,13 @@ export type DecimalFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDecimalFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type EnumTipoHospedajeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoHospedaje | Prisma.EnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoHospedajeNullableFilter<$PrismaModel> | $Enums.TipoHospedaje | null
+}
+
 export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
   equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
   in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
@@ -382,11 +389,14 @@ export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
 }
 
-export type EnumCanalVentaFilter<$PrismaModel = never> = {
-  equals?: $Enums.CanalVenta | Prisma.EnumCanalVentaFieldRefInput<$PrismaModel>
-  in?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCanalVentaFilter<$PrismaModel> | $Enums.CanalVenta
+export type EnumTipoHospedajeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoHospedaje | Prisma.EnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoHospedajeNullableWithAggregatesFilter<$PrismaModel> | $Enums.TipoHospedaje | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoHospedajeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoHospedajeNullableFilter<$PrismaModel>
 }
 
 export type EnumTipoViajeFilter<$PrismaModel = never> = {
@@ -403,6 +413,13 @@ export type EnumTipoItinerarioFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumTipoItinerarioFilter<$PrismaModel> | $Enums.TipoItinerario
 }
 
+export type EnumClaseTiqueteFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClaseTiquete | Prisma.EnumClaseTiqueteFieldRefInput<$PrismaModel>
+  in?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClaseTiqueteFilter<$PrismaModel> | $Enums.ClaseTiquete
+}
+
 export type DecimalNullableFilter<$PrismaModel = never> = {
   equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel> | null
   in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel> | null
@@ -412,16 +429,6 @@ export type DecimalNullableFilter<$PrismaModel = never> = {
   gt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
   gte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
   not?: Prisma.NestedDecimalNullableFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-}
-
-export type EnumCanalVentaWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CanalVenta | Prisma.EnumCanalVentaFieldRefInput<$PrismaModel>
-  in?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCanalVentaWithAggregatesFilter<$PrismaModel> | $Enums.CanalVenta
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCanalVentaFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCanalVentaFilter<$PrismaModel>
 }
 
 export type EnumTipoViajeWithAggregatesFilter<$PrismaModel = never> = {
@@ -442,6 +449,16 @@ export type EnumTipoItinerarioWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumTipoItinerarioFilter<$PrismaModel>
   _max?: Prisma.NestedEnumTipoItinerarioFilter<$PrismaModel>
+}
+
+export type EnumClaseTiqueteWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClaseTiquete | Prisma.EnumClaseTiqueteFieldRefInput<$PrismaModel>
+  in?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClaseTiqueteWithAggregatesFilter<$PrismaModel> | $Enums.ClaseTiquete
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClaseTiqueteFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClaseTiqueteFilter<$PrismaModel>
 }
 
 export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -893,6 +910,13 @@ export type NestedDecimalFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDecimalFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type NestedEnumTipoHospedajeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoHospedaje | Prisma.EnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoHospedajeNullableFilter<$PrismaModel> | $Enums.TipoHospedaje | null
+}
+
 export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
   equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
   in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel>
@@ -909,11 +933,14 @@ export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDecimalFilter<$PrismaModel>
 }
 
-export type NestedEnumCanalVentaFilter<$PrismaModel = never> = {
-  equals?: $Enums.CanalVenta | Prisma.EnumCanalVentaFieldRefInput<$PrismaModel>
-  in?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCanalVentaFilter<$PrismaModel> | $Enums.CanalVenta
+export type NestedEnumTipoHospedajeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TipoHospedaje | Prisma.EnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.TipoHospedaje[] | Prisma.ListEnumTipoHospedajeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumTipoHospedajeNullableWithAggregatesFilter<$PrismaModel> | $Enums.TipoHospedaje | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTipoHospedajeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTipoHospedajeNullableFilter<$PrismaModel>
 }
 
 export type NestedEnumTipoViajeFilter<$PrismaModel = never> = {
@@ -930,6 +957,13 @@ export type NestedEnumTipoItinerarioFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumTipoItinerarioFilter<$PrismaModel> | $Enums.TipoItinerario
 }
 
+export type NestedEnumClaseTiqueteFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClaseTiquete | Prisma.EnumClaseTiqueteFieldRefInput<$PrismaModel>
+  in?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClaseTiqueteFilter<$PrismaModel> | $Enums.ClaseTiquete
+}
+
 export type NestedDecimalNullableFilter<$PrismaModel = never> = {
   equals?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel> | null
   in?: runtime.Decimal[] | runtime.DecimalJsLike[] | number[] | string[] | Prisma.ListDecimalFieldRefInput<$PrismaModel> | null
@@ -939,16 +973,6 @@ export type NestedDecimalNullableFilter<$PrismaModel = never> = {
   gt?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
   gte?: runtime.Decimal | runtime.DecimalJsLike | number | string | Prisma.DecimalFieldRefInput<$PrismaModel>
   not?: Prisma.NestedDecimalNullableFilter<$PrismaModel> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-}
-
-export type NestedEnumCanalVentaWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.CanalVenta | Prisma.EnumCanalVentaFieldRefInput<$PrismaModel>
-  in?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  notIn?: $Enums.CanalVenta[] | Prisma.ListEnumCanalVentaFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumCanalVentaWithAggregatesFilter<$PrismaModel> | $Enums.CanalVenta
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumCanalVentaFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumCanalVentaFilter<$PrismaModel>
 }
 
 export type NestedEnumTipoViajeWithAggregatesFilter<$PrismaModel = never> = {
@@ -969,6 +993,16 @@ export type NestedEnumTipoItinerarioWithAggregatesFilter<$PrismaModel = never> =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumTipoItinerarioFilter<$PrismaModel>
   _max?: Prisma.NestedEnumTipoItinerarioFilter<$PrismaModel>
+}
+
+export type NestedEnumClaseTiqueteWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ClaseTiquete | Prisma.EnumClaseTiqueteFieldRefInput<$PrismaModel>
+  in?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ClaseTiquete[] | Prisma.ListEnumClaseTiqueteFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumClaseTiqueteWithAggregatesFilter<$PrismaModel> | $Enums.ClaseTiquete
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumClaseTiqueteFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumClaseTiqueteFilter<$PrismaModel>
 }
 
 export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {

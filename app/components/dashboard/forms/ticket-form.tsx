@@ -32,7 +32,6 @@ import {
   getProveedoresOptions,
   getRutasOptions,
 } from "@/libs/form-options";
-import { init } from "next/dist/compiled/webpack/webpack";
 
 type TicketFormProps = {
   clientes: ClienteOption[];
@@ -90,7 +89,7 @@ export default function TicketForm({
         canalVenta: "AMADEUS",
         revision: false,
         numeroTiqueteRevision: "",
-        clase: "",
+        clase: "ECONOMICA",
         trayectos: [{ ...trayectoVacio }],
         tarifaNeta: 0,
         ivaTarifa: 0,
@@ -102,7 +101,7 @@ export default function TicketForm({
         tarifaAPH: 0,
         ivaTarifaAPH: 0,
         formaPago: "CASH",
-        creditoAgencia: undefined,
+        fechaPagoCreditoAgencia: "",
         numeroTarjeta: "",
         numeroAprobacion: "",
         tipoCash: undefined,
@@ -256,6 +255,8 @@ export default function TicketForm({
   const ivaFeeAgencia = Number((feeAgenciaNeta * 0.19).toFixed(2));
   const tarifaAPH = watch("tarifaAPH");
   const ivaTarifaAPH = Number((tarifaAPH * 0.19).toFixed(2));
+
+  const canalVenta = watch("canalVenta");
 
   const totalTiquete =
     Number(tarifaNeta || 0) +
@@ -643,7 +644,12 @@ export default function TicketForm({
                 name={field.name}
                 value={field.value}
                 required
-                onChange={field.onChange}
+                onChange={(value) => {
+                  field.onChange(value);
+                  if (value !== "OTROS") {
+                    setValue("otroCanalVenta", "");
+                  }
+                }}
                 options={[
                   { value: "AMADEUS", label: "Amadeus" },
                   { value: "SABRE", label: "Sabre" },
@@ -657,6 +663,16 @@ export default function TicketForm({
             )}
           />
 
+          {canalVenta === "OTROS" && (
+            <FormInput
+              label="Especifica el canal de venta"
+              name="otroCanalVenta"
+              required
+              registration={register("otroCanalVenta")}
+              error={errors.otroCanalVenta?.message}
+            />
+          )}
+
           {/* Clase */}
           <FormInput
             label="Código de reserva"
@@ -668,13 +684,24 @@ export default function TicketForm({
           />
 
           {/* Clase */}
-          <FormInput
-            label="Clase"
+          <Controller
             name="clase"
-            registration={register("clase")}
-            placeholder="Ej. Económica"
-            required
-            error={errors.clase?.message}
+            control={control}
+            render={({ field }) => (
+              <FormSelect
+                label="Clase"
+                name={field.name}
+                value={field.value}
+                required
+                onChange={field.onChange}
+                options={[
+                  { value: "ECONOMICA", label: "Económica" },
+                  { value: "PREMIUM_ECONOMY", label: "Premium Economy" },
+                  { value: "EJECUTIVA", label: "Ejecutiva" },
+                ]}
+                error={errors.clase?.message}
+              />
+            )}
           />
 
           {/* Revisión */}
@@ -964,7 +991,15 @@ export default function TicketForm({
                 label="Pago"
                 name={field.name}
                 value={field.value}
-                onChange={field.onChange}
+                onChange={(value) => {
+                  field.onChange(value);
+
+                  if (value !== "CREDITO_AGENCIA") {
+                    setValue("fechaPagoCreditoAgencia", "", {
+                      shouldValidate: true,
+                    });
+                  }
+                }}
                 required
                 options={[
                   {
@@ -989,17 +1024,14 @@ export default function TicketForm({
             )}
           />
 
-          {/* Crédito agencia */}
+          {/* Fecha de pago crédito agencia */}
           {formaPago === "CREDITO_AGENCIA" && (
-            <FormInput
-              label="Credito agencia (días)"
-              name="creditoAgencia"
-              registration={register("creditoAgencia", {
-                valueAsNumber: true,
-              })}
-              type="number"
+            <FormDate
+              label="Fecha de pago del tiquete"
+              name="fechaPagoCreditoAgencia"
               required
-              error={errors.creditoAgencia?.message}
+              registration={register("fechaPagoCreditoAgencia")}
+              error={errors.fechaPagoCreditoAgencia?.message}
             />
           )}
 
@@ -1091,7 +1123,7 @@ export default function TicketForm({
 
           {/* Proyecto FCDS */}
           <FormInput
-            label="Proyecto FCDS"
+            label="Proyecto"
             name="proyectoFCDS"
             registration={register("proyectoFCDS")}
             error={errors.proyectoFCDS?.message}

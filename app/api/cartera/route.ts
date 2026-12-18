@@ -6,12 +6,13 @@ import { getDateRange, findEnumValue } from "@/libs/helpers";
 import { getSearchIds } from "@/libs/helper-search";
 import { EstadoServicio } from "@/libs/generated/prisma/enums";
 
-const getEstadoCartera = (fechaEmision: Date, creditoAgencia: number) => {
-  const fechaVencimiento = new Date(fechaEmision);
-
-  fechaVencimiento.setDate(fechaVencimiento.getDate() + creditoAgencia);
+const getEstadoCartera = (fechaPagoCreditoAgencia: Date) => {
+  const fechaVencimiento = new Date(fechaPagoCreditoAgencia);
 
   const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+
+  fechaVencimiento.setHours(0, 0, 0, 0);
 
   const diferenciaMs = fechaVencimiento.getTime() - hoy.getTime();
 
@@ -26,11 +27,11 @@ const getEstadoCartera = (fechaEmision: Date, creditoAgencia: number) => {
 
 export async function GET(request: Request) {
   const user = await getAuthenticatedUser();
-  
+
   if (user.role !== "ADMINISTRADOR") {
     return NextResponse.json(
       { error: "No tienes permisos para acceder a cartera" },
-      { status: 403 },      
+      { status: 403 },
     );
   }
 
@@ -46,9 +47,12 @@ export async function GET(request: Request) {
 
   const tipoServicio = findEnumValue(Object.values(TipoServicio), tipo);
 
-  const creditoAgencia = searchParams.get("creditoAgencia")?.trim() ?? "";
+  const fechaPagoCreditoAgencia =
+  searchParams.get("fechaPagoCreditoAgencia")?.trim() ?? "";
 
-  const credito = creditoAgencia ? Number(creditoAgencia) : undefined;
+const fechaPago = fechaPagoCreditoAgencia
+  ? new Date(`${fechaPagoCreditoAgencia}T00:00:00`)
+  : undefined;
 
   try {
     const fechaEmision = getDateRange(fechaDesde, fechaHasta);
@@ -97,9 +101,9 @@ export async function GET(request: Request) {
             ],
           }
         : {}),
-      ...(credito !== undefined
+      ...(fechaPago !== undefined
         ? {
-            creditoAgencia: credito,
+            fechaPagoCreditoAgencia: fechaPago,
           }
         : {}),
     };
@@ -123,7 +127,7 @@ export async function GET(request: Request) {
           tipo: true,
           estado: true,
           fechaEmision: true,
-          creditoAgencia: true,
+          fechaPagoCreditoAgencia: true,
           pagadoCliente: true,
           cliente: {
             select: {
@@ -176,10 +180,14 @@ export async function GET(request: Request) {
       Number(totalTiquetes._sum.totalPagar ?? 0) +
       Number(totalDetalles._sum?.totalVentaAgencia ?? 0);
     const serviciosFormateados = servicios.map((servicio) => {
-      const { fechaVencimiento, estado, dias } = getEstadoCartera(
-        servicio.fechaEmision,
-        servicio.creditoAgencia!,
-      );
+      const { fechaVencimiento, estado, dias } =
+        servicio.fechaPagoCreditoAgencia
+          ? getEstadoCartera(servicio.fechaPagoCreditoAgencia)
+          : {
+              fechaVencimiento: null,
+              estado: null,
+              dias: null,
+            };
 
       return {
         id: servicio.id,
@@ -188,7 +196,7 @@ export async function GET(request: Request) {
         fechaEmision: servicio.fechaEmision ?? null,
         idTiquete: servicio.tiquete?.id,
         estado: servicio.estado,
-        creditoAgencia: servicio.creditoAgencia,
+        creditoAgencia: servicio.fechaPagoCreditoAgencia,
         pagadoCliente: servicio.pagadoCliente,
         fechaVencimiento: fechaVencimiento,
         estadoCredito: estado,

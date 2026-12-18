@@ -51,16 +51,21 @@ export const TipoItinerario = {
 export type TipoItinerario = (typeof TipoItinerario)[keyof typeof TipoItinerario]
 
 
-export const CanalVenta = {
-  AMADEUS: 'AMADEUS',
-  SABRE: 'SABRE',
-  KONTROL_TRAVEL: 'KONTROL_TRAVEL',
-  KIU_TRAVEL: 'KIU_TRAVEL',
-  NDC: 'NDC',
-  OTROS: 'OTROS'
+export const ClaseTiquete = {
+  ECONOMICA: 'ECONOMICA',
+  PREMIUM_ECONOMY: 'PREMIUM_ECONOMY',
+  EJECUTIVA: 'EJECUTIVA'
 } as const
 
-export type CanalVenta = (typeof CanalVenta)[keyof typeof CanalVenta]
+export type ClaseTiquete = (typeof ClaseTiquete)[keyof typeof ClaseTiquete]
+
+
+export const TipoHospedaje = {
+  NACIONAL: 'NACIONAL',
+  INTERNACIONAL: 'INTERNACIONAL'
+} as const
+
+export type TipoHospedaje = (typeof TipoHospedaje)[keyof typeof TipoHospedaje]
 
 
 export const CategoriaProveedor = {

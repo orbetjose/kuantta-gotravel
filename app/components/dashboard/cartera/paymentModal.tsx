@@ -23,7 +23,7 @@ interface ServicioCartera {
   estadoCredito: string;
   fechaVencimiento: string;
   dias: string;
-  creditoAgencia: number;
+  fechaPagoCreditoAgencia: string;
   pagadoCliente: boolean;
   createdAt: string;
   idTiquete: number;

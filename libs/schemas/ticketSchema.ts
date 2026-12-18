@@ -33,7 +33,7 @@ export const ticketSchema = z
     fechaSolicitud: z.string().min(1, "Ingresa la fecha de solicitud"),
 
     formaPago: z.enum(["CASH", "TARJETA_CREDITO", "CREDITO_AGENCIA", "OTROS"]),
-    creditoAgencia: z.number().optional(),
+    fechaPagoCreditoAgencia: z.string().optional(),
     numeroTarjeta: z.string().optional(),
     numeroAprobacion: z.string().optional(),
     tipoCash: z.enum(["EFECTIVO", "TRANSFERENCIA"]).optional(),
@@ -46,14 +46,9 @@ export const ticketSchema = z
     numeroTiquete: z.string().min(1, "Ingresa el número de tiquete"),
     codigoReserva: z.string().min(1, "Ingresa el código de reserva"),
 
-    canalVenta: z.enum([
-      "AMADEUS",
-      "SABRE",
-      "KONTROL_TRAVEL",
-      "KIU_TRAVEL",
-      "NDC",
-      "OTROS",
-    ]),
+    canalVenta: z.string().min(1, "Selecciona un canal de venta"),
+
+    otroCanalVenta: z.string().optional(),
 
     tipoViaje: z.enum(["NACIONAL", "INTERNACIONAL"]),
     tipoItinerario: z.enum(["SOLO_IDA", "IDA_VUELTA", "MULTIDESTINO"]),
@@ -63,7 +58,7 @@ export const ticketSchema = z
     revision: z.boolean(),
     numeroTiqueteRevision: z.string().optional(),
 
-    clase: z.string().min(1, "Ingresa la clase"),
+    clase: z.enum(["ECONOMICA", "PREMIUM_ECONOMY", "EJECUTIVA"]),
 
     tarifaNeta: z.number().min(0),
     ivaTarifa: z.number().min(0),
@@ -99,11 +94,14 @@ export const ticketSchema = z
       });
     }
 
-    if (data.formaPago === "CREDITO_AGENCIA" && !data.creditoAgencia) {
+    if (
+      data.formaPago === "CREDITO_AGENCIA" &&
+      !data.fechaPagoCreditoAgencia?.trim()
+    ) {
       ctx.addIssue({
         code: "custom",
-        message: "Selecciona el plazo del crédito",
-        path: ["creditoAgencia"],
+        message: "Selecciona la fecha de pago del tiquete",
+        path: ["fechaPagoCreditoAgencia"],
       });
     }
 
@@ -182,6 +180,14 @@ export const ticketSchema = z
         code: "custom",
         message: "Multidestino requiere al menos dos trayectos",
         path: ["trayectos"],
+      });
+    }
+
+    if (data.canalVenta === "OTROS" && !data.otroCanalVenta?.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        message: "Escribe el canal de venta",
+        path: ["otroCanalVenta"],
       });
     }
   });

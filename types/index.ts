@@ -22,7 +22,7 @@ export type Servicios = {
   estadoCredito: string;
   fechaVencimiento: string;
   dias: string;
-  creditoAgencia: number;
+  fechaPagoCreditoAgencia: string;
   pagadoCliente: boolean;
   createdAt: string;
   idTiquete: number;
@@ -35,7 +35,7 @@ export interface TableFilterValues {
   fechaHasta: string;
   tipo: string;
   estado: string;
-  creditoAgencia: string;
+  fechaPagoCreditoAgencia: string;
 }
 
 export interface DashboardFilterValues {
@@ -45,7 +45,7 @@ export interface DashboardFilterValues {
   estado: string;
 }
 
-export type TableFilter = "date" | "tipo" | "estado" | "credito";
+export type TableFilter = "date" | "tipo" | "estado" | "fechaPago";
 
 export type ClienteOption = {
   id: number;

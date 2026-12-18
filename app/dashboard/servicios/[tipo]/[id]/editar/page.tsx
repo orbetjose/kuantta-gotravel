@@ -78,7 +78,9 @@ export default async function EditarServicioPage({
     ciudad: servicio.detalleServicio?.ciudad ?? "",
     pais: servicio.detalleServicio?.pais ?? "",
     formaPago: servicio.formaPago,
-    creditoAgencia: servicio.creditoAgencia ?? undefined,
+
+    fechaPagoCreditoAgencia:
+      servicio.fechaPagoCreditoAgencia?.toISOString().split("T")[0] ?? "",
     numeroTarjeta: servicio.numeroTarjeta ?? "",
     numeroAprobacion: servicio.numeroAprobacion ?? "",
     tipoCash: servicio.tipoCash
@@ -102,6 +104,8 @@ export default async function EditarServicioPage({
     feePagoTarjetaCredito: Number(
       servicio.detalleServicio?.feePagoTarjetaCredito,
     ),
+    tipoHospedaje: servicio.detalleServicio?.tipoHospedaje ?? undefined,
+    feeAgencia: Number(servicio.detalleServicio?.feeAgencia ?? 0),
     tarifaNetaProveedor: Number(servicio.detalleServicio?.tarifaNetaProveedor),
     ivaTarifaProveedor: Number(servicio.detalleServicio?.ivaTarifaProveedor),
     comisionAgencia: Number(servicio.detalleServicio?.comisionAgencia),

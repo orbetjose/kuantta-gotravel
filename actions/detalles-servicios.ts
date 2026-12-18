@@ -11,9 +11,13 @@ const calcularIVA = (tarifa: number) => {
 function calcularValoresIVA(data: {
   tarifaNeta: number;
   tarifaNetaProveedor: number;
+  tipoHospedaje?: "NACIONAL" | "INTERNACIONAL" | null;
 }) {
   return {
-    ivaTarifa: calcularIVA(data.tarifaNeta),
+    ivaTarifa:
+      data.tipoHospedaje === "NACIONAL"
+        ? calcularIVA(data.tarifaNeta)
+        : 0,
     ivaTarifaProveedor: calcularIVA(data.tarifaNetaProveedor),
   };
 }
@@ -82,11 +86,13 @@ export async function createServicio(data: ServiceFormValues) {
           fechaEmision: new Date(data.fechaEmision),
           fechaSolicitud: new Date(data.fechaSolicitud),
 
+
           facturaProveedorUrl: String(data.facturaProveedorUrl) || null,
           facturaGoTravelUrl: String(data.facturaGoTravelUrl) || null,
           soporteTiqueteElectronicoUrl:
             String(data.soporteTiqueteElectronicoUrl) || null,
           comprobantePagoUrl: String(data.comprobantePagoUrl) || null,
+          soportePagoUrl: null,
 
           fechaPagoCliente: data.fechaPagoCliente
             ? new Date(data.fechaPagoCliente)
@@ -104,9 +110,9 @@ export async function createServicio(data: ServiceFormValues) {
           pagadoProveedor: data.pagadoProveedor ?? null,
           pagadoCliente: data.pagadoCliente,
 
-          creditoAgencia:
-            data.formaPago === "CREDITO_AGENCIA"
-              ? Number(data.creditoAgencia)
+          fechaPagoCreditoAgencia:
+            data.formaPago === "CREDITO_AGENCIA" && data.fechaPagoCreditoAgencia
+              ? new Date(data.fechaPagoCreditoAgencia)
               : null,
 
           numeroTarjeta:
@@ -146,6 +152,8 @@ export async function createServicio(data: ServiceFormValues) {
           tarifaNeta: data.tarifaNeta,
           feePagoTarjetaCredito: data.feePagoTarjetaCredito,
           ...valoresIVA,
+                    tipoHospedaje: data.tipoHospedaje ?? null,
+          feeAgencia: data.feeAgencia,
           tarifaNetaProveedor: data.tarifaNetaProveedor,
           comisionAgencia: data.comisionAgencia,
           totalPagado: calcularTotalPagado(data, valoresIVA.ivaTarifaProveedor),
@@ -283,9 +291,9 @@ export async function updateServicio(
         pagadoCliente: data.pagadoCliente,
         formaPago: data.formaPago,
 
-        creditoAgencia:
-          data.formaPago === "CREDITO_AGENCIA"
-            ? Number(data.creditoAgencia)
+        fechaPagoCreditoAgencia:
+          data.formaPago === "CREDITO_AGENCIA" && data.fechaPagoCreditoAgencia
+            ? new Date(data.fechaPagoCreditoAgencia)
             : null,
 
         numeroTarjeta:
@@ -324,6 +332,8 @@ export async function updateServicio(
         tarifaNeta: data.tarifaNeta,
         feePagoTarjetaCredito: data.feePagoTarjetaCredito,
         ...valoresIVA,
+        tipoHospedaje: data.tipoHospedaje ?? null,
+feeAgencia: data.feeAgencia,
         tarifaNetaProveedor: data.tarifaNetaProveedor,
         comisionAgencia: data.comisionAgencia,
         totalPagado: calcularTotalPagado(data, valoresIVA.ivaTarifaProveedor),

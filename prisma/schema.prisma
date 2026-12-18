@@ -133,15 +133,16 @@ model Servicio {
   facturaProveedorUrl          String?
   facturaGoTravelUrl           String?
   soporteTiqueteElectronicoUrl String?
+  soportePagoUrl               String?
   observaciones                String?
 
   // Forma de pago
-  formaPago          TipoPago
-  tipoCash           TipoCash?
-  numeroTarjeta      String?
-  numeroAprobacion   String?
-  creditoAgencia     Int?
-  comprobantePagoUrl String?
+  formaPago               TipoPago
+  tipoCash                TipoCash?
+  numeroTarjeta           String?
+  numeroAprobacion        String?
+  fechaPagoCreditoAgencia DateTime? @db.Date
+  comprobantePagoUrl      String?
 
   // Información administrativa
   proyectoFCDS String?
@@ -190,6 +191,8 @@ model DetalleServicio {
   ivaTarifa             Decimal
   feePagoTarjetaCredito Decimal
   totalVentaAgencia     Decimal
+  tipoHospedaje         TipoHospedaje?
+  feeAgencia            Decimal        @default(0)
 
   tarifaNetaProveedor Decimal
   ivaTarifaProveedor  Decimal
@@ -212,13 +215,15 @@ enum TipoItinerario {
   MULTIDESTINO
 }
 
-enum CanalVenta {
-  AMADEUS
-  SABRE
-  KONTROL_TRAVEL
-  KIU_TRAVEL
-  NDC
-  OTROS
+enum ClaseTiquete {
+  ECONOMICA
+  PREMIUM_ECONOMY
+  EJECUTIVA
+}
+
+enum TipoHospedaje {
+  NACIONAL
+  INTERNACIONAL
 }
 
 model Tiquete {
@@ -227,7 +232,7 @@ model Tiquete {
 
   numeroTiquete String
   codigoReserva String
-  canalVenta    CanalVenta
+  canalVenta    String
 
   tipoViaje      TipoViaje
   tipoItinerario TipoItinerario
@@ -236,7 +241,7 @@ model Tiquete {
   revision              Boolean
   numeroTiqueteRevision String?
 
-  clase String
+  clase ClaseTiquete
 
   tarifaNeta               Decimal
   ivaTarifa                Decimal

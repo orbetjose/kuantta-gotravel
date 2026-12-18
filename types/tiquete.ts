@@ -36,7 +36,7 @@ export const tiqueteDetailSelect = {
       fechaEmision: true,
 
       formaPago: true,
-      creditoAgencia: true,
+      fechaPagoCreditoAgencia: true,
       numeroTarjeta: true,
       numeroAprobacion: true,
       tipoCash: true,
@@ -152,7 +152,7 @@ export type TiqueteData = {
   fechaEmision: string;
   fechaSolicitud: string;
   formaPago: "CASH" | "TARJETA_CREDITO" | "CREDITO_AGENCIA" | "OTROS";
-  creditoAgencia?: number;
+  fechaPagoCreditoAgencia?: string;
   numeroTarjeta?: string;
   numeroAprobacion?: string;
   tipoCash?: "EFECTIVO" | "TRANSFERENCIA";
@@ -163,20 +163,15 @@ export type TiqueteData = {
   // Tiquete
   numeroTiquete: string;
   codigoReserva: string;
-  canalVenta:
-    | "AMADEUS"
-    | "SABRE"
-    | "KONTROL_TRAVEL"
-    | "KIU_TRAVEL"
-    | "NDC"
-    | "OTROS";
+  canalVenta: string;
+  otroCanalVenta?: string;
   tipoViaje: "NACIONAL" | "INTERNACIONAL";
   tipoItinerario: "SOLO_IDA" | "IDA_VUELTA" | "MULTIDESTINO";
   trayectos: TrayectoData[];
 
   revision: boolean;
   numeroTiqueteRevision?: string;
-  clase: string;
+  clase: "ECONOMICA"| "PREMIUM_ECONOMY"| "EJECUTIVA";
 
   tarifaNeta: number;
   ivaTarifa: number;

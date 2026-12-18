@@ -61,12 +61,12 @@ export type TiqueteMinAggregateOutputType = {
   servicioId: number | null
   numeroTiquete: string | null
   codigoReserva: string | null
-  canalVenta: $Enums.CanalVenta | null
+  canalVenta: string | null
   tipoViaje: $Enums.TipoViaje | null
   tipoItinerario: $Enums.TipoItinerario | null
   revision: boolean | null
   numeroTiqueteRevision: string | null
-  clase: string | null
+  clase: $Enums.ClaseTiquete | null
   tarifaNeta: runtime.Decimal | null
   ivaTarifa: runtime.Decimal | null
   otrosImpuestos: runtime.Decimal | null
@@ -87,12 +87,12 @@ export type TiqueteMaxAggregateOutputType = {
   servicioId: number | null
   numeroTiquete: string | null
   codigoReserva: string | null
-  canalVenta: $Enums.CanalVenta | null
+  canalVenta: string | null
   tipoViaje: $Enums.TipoViaje | null
   tipoItinerario: $Enums.TipoItinerario | null
   revision: boolean | null
   numeroTiqueteRevision: string | null
-  clase: string | null
+  clase: $Enums.ClaseTiquete | null
   tarifaNeta: runtime.Decimal | null
   ivaTarifa: runtime.Decimal | null
   otrosImpuestos: runtime.Decimal | null
@@ -336,12 +336,12 @@ export type TiqueteGroupByOutputType = {
   servicioId: number
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal
   ivaTarifa: runtime.Decimal
   otrosImpuestos: runtime.Decimal
@@ -385,12 +385,12 @@ export type TiqueteWhereInput = {
   servicioId?: Prisma.IntFilter<"Tiquete"> | number
   numeroTiquete?: Prisma.StringFilter<"Tiquete"> | string
   codigoReserva?: Prisma.StringFilter<"Tiquete"> | string
-  canalVenta?: Prisma.EnumCanalVentaFilter<"Tiquete"> | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFilter<"Tiquete"> | string
   tipoViaje?: Prisma.EnumTipoViajeFilter<"Tiquete"> | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFilter<"Tiquete"> | $Enums.TipoItinerario
   revision?: Prisma.BoolFilter<"Tiquete"> | boolean
   numeroTiqueteRevision?: Prisma.StringNullableFilter<"Tiquete"> | string | null
-  clase?: Prisma.StringFilter<"Tiquete"> | string
+  clase?: Prisma.EnumClaseTiqueteFilter<"Tiquete"> | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -444,12 +444,12 @@ export type TiqueteWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TiqueteWhereInput | Prisma.TiqueteWhereInput[]
   numeroTiquete?: Prisma.StringFilter<"Tiquete"> | string
   codigoReserva?: Prisma.StringFilter<"Tiquete"> | string
-  canalVenta?: Prisma.EnumCanalVentaFilter<"Tiquete"> | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFilter<"Tiquete"> | string
   tipoViaje?: Prisma.EnumTipoViajeFilter<"Tiquete"> | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFilter<"Tiquete"> | $Enums.TipoItinerario
   revision?: Prisma.BoolFilter<"Tiquete"> | boolean
   numeroTiqueteRevision?: Prisma.StringNullableFilter<"Tiquete"> | string | null
-  clase?: Prisma.StringFilter<"Tiquete"> | string
+  clase?: Prisma.EnumClaseTiqueteFilter<"Tiquete"> | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -506,12 +506,12 @@ export type TiqueteScalarWhereWithAggregatesInput = {
   servicioId?: Prisma.IntWithAggregatesFilter<"Tiquete"> | number
   numeroTiquete?: Prisma.StringWithAggregatesFilter<"Tiquete"> | string
   codigoReserva?: Prisma.StringWithAggregatesFilter<"Tiquete"> | string
-  canalVenta?: Prisma.EnumCanalVentaWithAggregatesFilter<"Tiquete"> | $Enums.CanalVenta
+  canalVenta?: Prisma.StringWithAggregatesFilter<"Tiquete"> | string
   tipoViaje?: Prisma.EnumTipoViajeWithAggregatesFilter<"Tiquete"> | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioWithAggregatesFilter<"Tiquete"> | $Enums.TipoItinerario
   revision?: Prisma.BoolWithAggregatesFilter<"Tiquete"> | boolean
   numeroTiqueteRevision?: Prisma.StringNullableWithAggregatesFilter<"Tiquete"> | string | null
-  clase?: Prisma.StringWithAggregatesFilter<"Tiquete"> | string
+  clase?: Prisma.EnumClaseTiqueteWithAggregatesFilter<"Tiquete"> | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalWithAggregatesFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalWithAggregatesFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalWithAggregatesFilter<"Tiquete"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -530,12 +530,12 @@ export type TiqueteScalarWhereWithAggregatesInput = {
 export type TiqueteCreateInput = {
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision?: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -558,12 +558,12 @@ export type TiqueteUncheckedCreateInput = {
   servicioId: number
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision?: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -583,12 +583,12 @@ export type TiqueteUncheckedCreateInput = {
 export type TiqueteUpdateInput = {
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -611,12 +611,12 @@ export type TiqueteUncheckedUpdateInput = {
   servicioId?: Prisma.IntFieldUpdateOperationsInput | number
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -638,12 +638,12 @@ export type TiqueteCreateManyInput = {
   servicioId: number
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision?: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -662,12 +662,12 @@ export type TiqueteCreateManyInput = {
 export type TiqueteUpdateManyMutationInput = {
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -688,12 +688,12 @@ export type TiqueteUncheckedUpdateManyInput = {
   servicioId?: Prisma.IntFieldUpdateOperationsInput | number
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -859,16 +859,16 @@ export type TiqueteUncheckedUpdateOneWithoutServicioNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TiqueteUpdateToOneWithWhereWithoutServicioInput, Prisma.TiqueteUpdateWithoutServicioInput>, Prisma.TiqueteUncheckedUpdateWithoutServicioInput>
 }
 
-export type EnumCanalVentaFieldUpdateOperationsInput = {
-  set?: $Enums.CanalVenta
-}
-
 export type EnumTipoViajeFieldUpdateOperationsInput = {
   set?: $Enums.TipoViaje
 }
 
 export type EnumTipoItinerarioFieldUpdateOperationsInput = {
   set?: $Enums.TipoItinerario
+}
+
+export type EnumClaseTiqueteFieldUpdateOperationsInput = {
+  set?: $Enums.ClaseTiquete
 }
 
 export type NullableDecimalFieldUpdateOperationsInput = {
@@ -896,12 +896,12 @@ export type TiqueteUpdateOneRequiredWithoutTrayectosNestedInput = {
 export type TiqueteCreateWithoutServicioInput = {
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision?: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -922,12 +922,12 @@ export type TiqueteUncheckedCreateWithoutServicioInput = {
   id?: number
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision?: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -963,12 +963,12 @@ export type TiqueteUpdateToOneWithWhereWithoutServicioInput = {
 export type TiqueteUpdateWithoutServicioInput = {
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -989,12 +989,12 @@ export type TiqueteUncheckedUpdateWithoutServicioInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1014,12 +1014,12 @@ export type TiqueteUncheckedUpdateWithoutServicioInput = {
 export type TiqueteCreateWithoutTrayectosInput = {
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision?: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1041,12 +1041,12 @@ export type TiqueteUncheckedCreateWithoutTrayectosInput = {
   servicioId: number
   numeroTiquete: string
   codigoReserva: string
-  canalVenta: $Enums.CanalVenta
+  canalVenta: string
   tipoViaje: $Enums.TipoViaje
   tipoItinerario: $Enums.TipoItinerario
   revision: boolean
   numeroTiqueteRevision?: string | null
-  clase: string
+  clase: $Enums.ClaseTiquete
   tarifaNeta: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1081,12 +1081,12 @@ export type TiqueteUpdateToOneWithWhereWithoutTrayectosInput = {
 export type TiqueteUpdateWithoutTrayectosInput = {
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1108,12 +1108,12 @@ export type TiqueteUncheckedUpdateWithoutTrayectosInput = {
   servicioId?: Prisma.IntFieldUpdateOperationsInput | number
   numeroTiquete?: Prisma.StringFieldUpdateOperationsInput | string
   codigoReserva?: Prisma.StringFieldUpdateOperationsInput | string
-  canalVenta?: Prisma.EnumCanalVentaFieldUpdateOperationsInput | $Enums.CanalVenta
+  canalVenta?: Prisma.StringFieldUpdateOperationsInput | string
   tipoViaje?: Prisma.EnumTipoViajeFieldUpdateOperationsInput | $Enums.TipoViaje
   tipoItinerario?: Prisma.EnumTipoItinerarioFieldUpdateOperationsInput | $Enums.TipoItinerario
   revision?: Prisma.BoolFieldUpdateOperationsInput | boolean
   numeroTiqueteRevision?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  clase?: Prisma.StringFieldUpdateOperationsInput | string
+  clase?: Prisma.EnumClaseTiqueteFieldUpdateOperationsInput | $Enums.ClaseTiquete
   tarifaNeta?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   otrosImpuestos?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1293,12 +1293,12 @@ export type $TiquetePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     servicioId: number
     numeroTiquete: string
     codigoReserva: string
-    canalVenta: $Enums.CanalVenta
+    canalVenta: string
     tipoViaje: $Enums.TipoViaje
     tipoItinerario: $Enums.TipoItinerario
     revision: boolean
     numeroTiqueteRevision: string | null
-    clase: string
+    clase: $Enums.ClaseTiquete
     tarifaNeta: runtime.Decimal
     ivaTarifa: runtime.Decimal
     otrosImpuestos: runtime.Decimal
@@ -1741,12 +1741,12 @@ export interface TiqueteFieldRefs {
   readonly servicioId: Prisma.FieldRef<"Tiquete", 'Int'>
   readonly numeroTiquete: Prisma.FieldRef<"Tiquete", 'String'>
   readonly codigoReserva: Prisma.FieldRef<"Tiquete", 'String'>
-  readonly canalVenta: Prisma.FieldRef<"Tiquete", 'CanalVenta'>
+  readonly canalVenta: Prisma.FieldRef<"Tiquete", 'String'>
   readonly tipoViaje: Prisma.FieldRef<"Tiquete", 'TipoViaje'>
   readonly tipoItinerario: Prisma.FieldRef<"Tiquete", 'TipoItinerario'>
   readonly revision: Prisma.FieldRef<"Tiquete", 'Boolean'>
   readonly numeroTiqueteRevision: Prisma.FieldRef<"Tiquete", 'String'>
-  readonly clase: Prisma.FieldRef<"Tiquete", 'String'>
+  readonly clase: Prisma.FieldRef<"Tiquete", 'ClaseTiquete'>
   readonly tarifaNeta: Prisma.FieldRef<"Tiquete", 'Decimal'>
   readonly ivaTarifa: Prisma.FieldRef<"Tiquete", 'Decimal'>
   readonly otrosImpuestos: Prisma.FieldRef<"Tiquete", 'Decimal'>

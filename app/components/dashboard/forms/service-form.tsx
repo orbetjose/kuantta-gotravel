@@ -67,7 +67,7 @@ export default function ServiceForm({
         // Forma de pago
         formaPago: "CASH",
         tipoCash: undefined,
-        creditoAgencia: undefined,
+        fechaPagoCreditoAgencia: "",
         numeroTarjeta: "",
         numeroAprobacion: "",
 
@@ -79,6 +79,7 @@ export default function ServiceForm({
         fechaPagoProveedor: "",
         fechaPagoCliente: "",
         pagadoCliente: false,
+        tipoHospedaje: "NACIONAL",
 
         // Observaciones
         observaciones: "",
@@ -94,6 +95,7 @@ export default function ServiceForm({
         // Valores financieros
         tarifaNeta: 0,
         ivaTarifa: 0,
+        feeAgencia: 0,
         feePagoTarjetaCredito: 0,
         totalVentaAgencia: 0,
         tarifaNetaProveedor: 0,
@@ -107,6 +109,7 @@ export default function ServiceForm({
     control,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm<ServiceFormInput>({
     resolver: zodResolver(serviceSchema),
@@ -179,7 +182,11 @@ export default function ServiceForm({
   const tipoCash = watch("tipoCash");
 
   const tarifaNeta = watch("tarifaNeta");
-  const ivaTarifa = Number(tarifaNeta) * 0.19;
+  const tipoHospedaje = watch("tipoHospedaje");
+
+  const porcentajeIva = tipoHospedaje === "NACIONAL" ? 0.19 : 0;
+
+  const ivaTarifa = Number(tarifaNeta || 0) * porcentajeIva;
   const feePagoTarjeta = watch("feePagoTarjetaCredito");
 
   const pagadoProveedor = watch("pagadoProveedor");
@@ -519,7 +526,7 @@ export default function ServiceForm({
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
           {/* Tipo de servicio */}
-          <div className="md:col-span-2">
+          <div className="">
             <Controller
               name="tipo"
               control={control}
@@ -550,6 +557,27 @@ export default function ServiceForm({
               )}
             />
           </div>
+          {/* Tipo de hospedaje */}
+          {tipo === "HOTEL" && (
+            <Controller
+              name="tipoHospedaje"
+              control={control}
+              render={({ field }) => (
+                <FormSelect
+                  label="Tipo de hospedaje"
+                  name={field.name}
+                  value={field.value ?? ""}
+                  onChange={field.onChange}
+                  required
+                  options={[
+                    { value: "NACIONAL", label: "Nacional" },
+                    { value: "INTERNACIONAL", label: "Internacional" },
+                  ]}
+                  error={errors.tipoHospedaje?.message}
+                />
+              )}
+            />
+          )}
           {/* Fecha de ingreso y salida */}
           {tipo === "HOTEL" && (
             <>
@@ -606,6 +634,7 @@ export default function ServiceForm({
             required
             error={errors.ciudad?.message}
           />
+
           {/* Pais */}
           <FormInput
             label="País"
@@ -615,6 +644,7 @@ export default function ServiceForm({
             required
             error={errors.pais?.message}
           />
+
           {/* Descripción del servicio */}
           <div className="xl:col-span-4">
             <FormTextarea
@@ -710,7 +740,20 @@ export default function ServiceForm({
               </p>
             </div>
           </div>
-
+          {/* Fee agencia */}
+          <FormInput
+            label="Fee agencia"
+            name="feeAgencia"
+            registration={register("feeAgencia", {
+              valueAsNumber: true,
+            })}
+            type="number"
+            placeholder="0.00"
+            min={0}
+            step={0.01}
+            required
+            error={errors.feeAgencia?.message}
+          />
           {/* Comision agencia */}
           <FormInput
             label="Comisión agencia"
@@ -766,7 +809,15 @@ export default function ServiceForm({
                 label="Pago"
                 name={field.name}
                 value={field.value}
-                onChange={field.onChange}
+                onChange={(value) => {
+                  field.onChange(value);
+
+                  if (value !== "CREDITO_AGENCIA") {
+                    setValue("fechaPagoCreditoAgencia", "", {
+                      shouldValidate: true,
+                    });
+                  }
+                }}
                 required
                 options={[
                   {
@@ -791,17 +842,14 @@ export default function ServiceForm({
             )}
           />
 
-          {/* Crédito agencia */}
+          {/* Fecha de pago crédito agencia */}
           {formaPago === "CREDITO_AGENCIA" && (
-            <FormInput
-              label="Credito agencia (días)"
-              name="creditoAgencia"
-              registration={register("creditoAgencia", {
-                valueAsNumber: true,
-              })}
-              type="number"
+            <FormDate
+              label="Fecha de pago del tiquete"
+              name="fechaPagoCreditoAgencia"
               required
-              error={errors.creditoAgencia?.message}
+              registration={register("fechaPagoCreditoAgencia")}
+              error={errors.fechaPagoCreditoAgencia?.message}
             />
           )}
 
@@ -946,6 +994,7 @@ export default function ServiceForm({
               )}
             />
           </div>
+
           {/* Factura Go Travel */}
           <div className="xl:col-span-2">
             <Controller
@@ -959,6 +1008,23 @@ export default function ServiceForm({
                   onChange={field.onChange}
                   accept=".pdf"
                   error={errors.facturaGoTravelUrl?.message}
+                />
+              )}
+            />
+          </div>
+          {/* Soporte de pago */}
+          <div className="xl:col-span-2">
+            <Controller
+              name="soportePagoUrl"
+              control={control}
+              render={({ field }) => (
+                <FormFile
+                  label="Soporte de pago"
+                  name={field.name}
+                  value={field.value}
+                  onChange={field.onChange}
+                  accept=".pdf"
+                  error={errors.soportePagoUrl?.message}
                 />
               )}
             />

@@ -30,7 +30,7 @@ export default function TiquetesTable({ role }: Props) {
     fechaHasta: "",
     tipo: "",
     estado: "",
-    creditoAgencia: "",
+    fechaPagoCreditoAgencia: "",
   };
 
   const [tiquetes, setTiquetes] = useState<Tiquetes[]>([]);

@@ -138,9 +138,9 @@ export async function createTiquete(data: TiqueteData) {
 
           formaPago: data.formaPago,
 
-          creditoAgencia:
-            data.formaPago === "CREDITO_AGENCIA"
-              ? Number(data.creditoAgencia)
+          fechaPagoCreditoAgencia:
+            data.formaPago === "CREDITO_AGENCIA" && data.fechaPagoCreditoAgencia
+              ? new Date(data.fechaPagoCreditoAgencia)
               : null,
 
           numeroTarjeta:
@@ -166,6 +166,10 @@ export async function createTiquete(data: TiqueteData) {
       });
 
       const valoresIVA = calcularValoresIVA(data);
+      const canalVentaFinal =
+        data.canalVenta === "OTROS"
+          ? data.otroCanalVenta?.trim() || ""
+          : data.canalVenta;
 
       const tiquete = await tx.tiquete.create({
         data: {
@@ -173,7 +177,7 @@ export async function createTiquete(data: TiqueteData) {
 
           numeroTiquete: data.numeroTiquete,
           codigoReserva: data.codigoReserva,
-          canalVenta: data.canalVenta,
+          canalVenta: canalVentaFinal,
           tipoViaje: data.tipoViaje,
           tipoItinerario: data.tipoItinerario,
 
@@ -266,16 +270,16 @@ export async function updateTiquete(tiqueteId: number, data: TiqueteData) {
         clienteId: data.clienteId,
         proveedorId: data.proveedorId ?? null,
         pasajeroId: data.pasajeroId,
-        estado: data.estado, 
+        estado: data.estado,
 
         fechaEmision: new Date(data.fechaEmision),
         fechaSolicitud: new Date(data.fechaSolicitud),
 
         formaPago: data.formaPago,
 
-        creditoAgencia:
-          data.formaPago === "CREDITO_AGENCIA"
-            ? Number(data.creditoAgencia)
+        fechaPagoCreditoAgencia:
+          data.formaPago === "CREDITO_AGENCIA" && data.fechaPagoCreditoAgencia
+            ? new Date(data.fechaPagoCreditoAgencia)
             : null,
 
         numeroTarjeta:
@@ -302,13 +306,17 @@ export async function updateTiquete(tiqueteId: number, data: TiqueteData) {
     });
 
     const valoresIVA = calcularValoresIVA(data);
+    const canalVentaFinal =
+      data.canalVenta === "OTROS"
+        ? (data.otroCanalVenta?.trim() ?? "")
+        : data.canalVenta;
 
     const tiqueteActualizado = await tx.tiquete.update({
       where: { id: tiqueteId },
       data: {
         numeroTiquete: data.numeroTiquete,
         codigoReserva: data.codigoReserva,
-        canalVenta: data.canalVenta,
+        canalVenta: canalVentaFinal,
         tipoViaje: data.tipoViaje,
         tipoItinerario: data.tipoItinerario,
 

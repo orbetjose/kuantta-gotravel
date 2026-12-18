@@ -86,15 +86,26 @@ export default async function EditarTiquetePage({
 
     formaPago: tiquete.servicio.formaPago,
 
-    creditoAgencia: tiquete.servicio.creditoAgencia
-      ? tiquete.servicio.creditoAgencia
-      : undefined,
+    fechaPagoCreditoAgencia:
+      tiquete.servicio.fechaPagoCreditoAgencia?.toISOString().split("T")[0] ??
+      "",
 
     numeroTarjeta: tiquete.servicio.numeroTarjeta ?? "",
 
     codigoReserva: tiquete.codigoReserva,
 
-    canalVenta: tiquete.canalVenta,
+    canalVenta: tiquete.canalVenta === "OTROS" ? "OTROS" : tiquete.canalVenta,
+
+    otroCanalVenta: ![
+      "AMADEUS",
+      "SABRE",
+      "KONTROL_TRAVEL",
+      "KIU_TRAVEL",
+      "NDC",
+      "OTROS",
+    ].includes(tiquete.canalVenta)
+      ? tiquete.canalVenta
+      : "",
 
     tipoViaje: tiquete.tipoViaje,
 

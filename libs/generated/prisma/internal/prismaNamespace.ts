@@ -80,12 +80,12 @@ export type PrismaVersion = {
 }
 
 /**
- * Prisma Client JS version: 7.10.0
- * Query Engine version: 0edf323efd1d98336f3f0a68684b56f689b900d3
+ * Prisma Client JS version: 7.10.1
+ * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: "7.10.0",
-  engine: "0edf323efd1d98336f3f0a68684b56f689b900d3"
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
 }
 
 /**
@@ -1376,12 +1376,13 @@ export const ServicioScalarFieldEnum = {
   facturaProveedorUrl: 'facturaProveedorUrl',
   facturaGoTravelUrl: 'facturaGoTravelUrl',
   soporteTiqueteElectronicoUrl: 'soporteTiqueteElectronicoUrl',
+  soportePagoUrl: 'soportePagoUrl',
   observaciones: 'observaciones',
   formaPago: 'formaPago',
   tipoCash: 'tipoCash',
   numeroTarjeta: 'numeroTarjeta',
   numeroAprobacion: 'numeroAprobacion',
-  creditoAgencia: 'creditoAgencia',
+  fechaPagoCreditoAgencia: 'fechaPagoCreditoAgencia',
   comprobantePagoUrl: 'comprobantePagoUrl',
   proyectoFCDS: 'proyectoFCDS',
   ceCos: 'ceCos',
@@ -1415,6 +1416,8 @@ export const DetalleServicioScalarFieldEnum = {
   ivaTarifa: 'ivaTarifa',
   feePagoTarjetaCredito: 'feePagoTarjetaCredito',
   totalVentaAgencia: 'totalVentaAgencia',
+  tipoHospedaje: 'tipoHospedaje',
+  feeAgencia: 'feeAgencia',
   tarifaNetaProveedor: 'tarifaNetaProveedor',
   ivaTarifaProveedor: 'ivaTarifaProveedor',
   comisionAgencia: 'comisionAgencia',
@@ -1727,16 +1730,16 @@ export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
 
 
 /**
- * Reference to a field of type 'CanalVenta'
+ * Reference to a field of type 'TipoHospedaje'
  */
-export type EnumCanalVentaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CanalVenta'>
+export type EnumTipoHospedajeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoHospedaje'>
     
 
 
 /**
- * Reference to a field of type 'CanalVenta[]'
+ * Reference to a field of type 'TipoHospedaje[]'
  */
-export type ListEnumCanalVentaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CanalVenta[]'>
+export type ListEnumTipoHospedajeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoHospedaje[]'>
     
 
 
@@ -1765,6 +1768,20 @@ export type EnumTipoItinerarioFieldRefInput<$PrismaModel> = FieldRefInputType<$P
  * Reference to a field of type 'TipoItinerario[]'
  */
 export type ListEnumTipoItinerarioFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoItinerario[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ClaseTiquete'
+ */
+export type EnumClaseTiqueteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClaseTiquete'>
+    
+
+
+/**
+ * Reference to a field of type 'ClaseTiquete[]'
+ */
+export type ListEnumClaseTiqueteFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ClaseTiquete[]'>
     
 
 

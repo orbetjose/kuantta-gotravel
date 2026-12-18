@@ -239,10 +239,10 @@ export default function TiqueteDetail({ tiquete, role }: TiqueteDetailProps) {
             <InfoItem label="Tipo de pago" value={servicio.tipoCash} />
           )}
 
-          {servicio.creditoAgencia && (
+          {servicio.fechaPagoCreditoAgencia && (
             <InfoItem
-              label="Crédito agencia"
-              value={`${servicio.creditoAgencia} días`}
+              label="Fecha de pago crédito agencia"
+              value={formatDate(servicio.fechaPagoCreditoAgencia)}
             />
           )}
 

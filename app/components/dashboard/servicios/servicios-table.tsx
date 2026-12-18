@@ -28,7 +28,7 @@ export default function ServiciosTable({ tipo, role }: ServiciosTableProps) {
     fechaHasta: "",
     tipo: "",
     estado: "",
-    creditoAgencia: "",
+    fechaPagoCreditoAgencia: "",
   };
   const [servicios, setServicios] = useState<Servicios[]>([]);
   const [pagination, setPagination] = useState<PaginationType>({

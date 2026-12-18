@@ -33,6 +33,7 @@ export type DetalleServicioAvgAggregateOutputType = {
   ivaTarifa: runtime.Decimal | null
   feePagoTarjetaCredito: runtime.Decimal | null
   totalVentaAgencia: runtime.Decimal | null
+  feeAgencia: runtime.Decimal | null
   tarifaNetaProveedor: runtime.Decimal | null
   ivaTarifaProveedor: runtime.Decimal | null
   comisionAgencia: runtime.Decimal | null
@@ -46,6 +47,7 @@ export type DetalleServicioSumAggregateOutputType = {
   ivaTarifa: runtime.Decimal | null
   feePagoTarjetaCredito: runtime.Decimal | null
   totalVentaAgencia: runtime.Decimal | null
+  feeAgencia: runtime.Decimal | null
   tarifaNetaProveedor: runtime.Decimal | null
   ivaTarifaProveedor: runtime.Decimal | null
   comisionAgencia: runtime.Decimal | null
@@ -65,6 +67,8 @@ export type DetalleServicioMinAggregateOutputType = {
   ivaTarifa: runtime.Decimal | null
   feePagoTarjetaCredito: runtime.Decimal | null
   totalVentaAgencia: runtime.Decimal | null
+  tipoHospedaje: $Enums.TipoHospedaje | null
+  feeAgencia: runtime.Decimal | null
   tarifaNetaProveedor: runtime.Decimal | null
   ivaTarifaProveedor: runtime.Decimal | null
   comisionAgencia: runtime.Decimal | null
@@ -86,6 +90,8 @@ export type DetalleServicioMaxAggregateOutputType = {
   ivaTarifa: runtime.Decimal | null
   feePagoTarjetaCredito: runtime.Decimal | null
   totalVentaAgencia: runtime.Decimal | null
+  tipoHospedaje: $Enums.TipoHospedaje | null
+  feeAgencia: runtime.Decimal | null
   tarifaNetaProveedor: runtime.Decimal | null
   ivaTarifaProveedor: runtime.Decimal | null
   comisionAgencia: runtime.Decimal | null
@@ -107,6 +113,8 @@ export type DetalleServicioCountAggregateOutputType = {
   ivaTarifa: number
   feePagoTarjetaCredito: number
   totalVentaAgencia: number
+  tipoHospedaje: number
+  feeAgencia: number
   tarifaNetaProveedor: number
   ivaTarifaProveedor: number
   comisionAgencia: number
@@ -124,6 +132,7 @@ export type DetalleServicioAvgAggregateInputType = {
   ivaTarifa?: true
   feePagoTarjetaCredito?: true
   totalVentaAgencia?: true
+  feeAgencia?: true
   tarifaNetaProveedor?: true
   ivaTarifaProveedor?: true
   comisionAgencia?: true
@@ -137,6 +146,7 @@ export type DetalleServicioSumAggregateInputType = {
   ivaTarifa?: true
   feePagoTarjetaCredito?: true
   totalVentaAgencia?: true
+  feeAgencia?: true
   tarifaNetaProveedor?: true
   ivaTarifaProveedor?: true
   comisionAgencia?: true
@@ -156,6 +166,8 @@ export type DetalleServicioMinAggregateInputType = {
   ivaTarifa?: true
   feePagoTarjetaCredito?: true
   totalVentaAgencia?: true
+  tipoHospedaje?: true
+  feeAgencia?: true
   tarifaNetaProveedor?: true
   ivaTarifaProveedor?: true
   comisionAgencia?: true
@@ -177,6 +189,8 @@ export type DetalleServicioMaxAggregateInputType = {
   ivaTarifa?: true
   feePagoTarjetaCredito?: true
   totalVentaAgencia?: true
+  tipoHospedaje?: true
+  feeAgencia?: true
   tarifaNetaProveedor?: true
   ivaTarifaProveedor?: true
   comisionAgencia?: true
@@ -198,6 +212,8 @@ export type DetalleServicioCountAggregateInputType = {
   ivaTarifa?: true
   feePagoTarjetaCredito?: true
   totalVentaAgencia?: true
+  tipoHospedaje?: true
+  feeAgencia?: true
   tarifaNetaProveedor?: true
   ivaTarifaProveedor?: true
   comisionAgencia?: true
@@ -306,6 +322,8 @@ export type DetalleServicioGroupByOutputType = {
   ivaTarifa: runtime.Decimal
   feePagoTarjetaCredito: runtime.Decimal
   totalVentaAgencia: runtime.Decimal
+  tipoHospedaje: $Enums.TipoHospedaje | null
+  feeAgencia: runtime.Decimal
   tarifaNetaProveedor: runtime.Decimal
   ivaTarifaProveedor: runtime.Decimal
   comisionAgencia: runtime.Decimal
@@ -350,6 +368,8 @@ export type DetalleServicioWhereInput = {
   ivaTarifa?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.EnumTipoHospedajeNullableFilter<"DetalleServicio"> | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -372,6 +392,8 @@ export type DetalleServicioOrderByWithRelationInput = {
   ivaTarifa?: Prisma.SortOrder
   feePagoTarjetaCredito?: Prisma.SortOrder
   totalVentaAgencia?: Prisma.SortOrder
+  tipoHospedaje?: Prisma.SortOrderInput | Prisma.SortOrder
+  feeAgencia?: Prisma.SortOrder
   tarifaNetaProveedor?: Prisma.SortOrder
   ivaTarifaProveedor?: Prisma.SortOrder
   comisionAgencia?: Prisma.SortOrder
@@ -397,6 +419,8 @@ export type DetalleServicioWhereUniqueInput = Prisma.AtLeast<{
   ivaTarifa?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.EnumTipoHospedajeNullableFilter<"DetalleServicio"> | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -419,6 +443,8 @@ export type DetalleServicioOrderByWithAggregationInput = {
   ivaTarifa?: Prisma.SortOrder
   feePagoTarjetaCredito?: Prisma.SortOrder
   totalVentaAgencia?: Prisma.SortOrder
+  tipoHospedaje?: Prisma.SortOrderInput | Prisma.SortOrder
+  feeAgencia?: Prisma.SortOrder
   tarifaNetaProveedor?: Prisma.SortOrder
   ivaTarifaProveedor?: Prisma.SortOrder
   comisionAgencia?: Prisma.SortOrder
@@ -448,6 +474,8 @@ export type DetalleServicioScalarWhereWithAggregatesInput = {
   ivaTarifa?: Prisma.DecimalWithAggregatesFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalWithAggregatesFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalWithAggregatesFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.EnumTipoHospedajeNullableWithAggregatesFilter<"DetalleServicio"> | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalWithAggregatesFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalWithAggregatesFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalWithAggregatesFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalWithAggregatesFilter<"DetalleServicio"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -467,6 +495,8 @@ export type DetalleServicioCreateInput = {
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: $Enums.TipoHospedaje | null
+  feeAgencia?: runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -489,6 +519,8 @@ export type DetalleServicioUncheckedCreateInput = {
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: $Enums.TipoHospedaje | null
+  feeAgencia?: runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -508,6 +540,8 @@ export type DetalleServicioUpdateInput = {
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.NullableEnumTipoHospedajeFieldUpdateOperationsInput | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -530,6 +564,8 @@ export type DetalleServicioUncheckedUpdateInput = {
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.NullableEnumTipoHospedajeFieldUpdateOperationsInput | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -551,6 +587,8 @@ export type DetalleServicioCreateManyInput = {
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: $Enums.TipoHospedaje | null
+  feeAgencia?: runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -570,6 +608,8 @@ export type DetalleServicioUpdateManyMutationInput = {
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.NullableEnumTipoHospedajeFieldUpdateOperationsInput | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -591,6 +631,8 @@ export type DetalleServicioUncheckedUpdateManyInput = {
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.NullableEnumTipoHospedajeFieldUpdateOperationsInput | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -617,6 +659,8 @@ export type DetalleServicioCountOrderByAggregateInput = {
   ivaTarifa?: Prisma.SortOrder
   feePagoTarjetaCredito?: Prisma.SortOrder
   totalVentaAgencia?: Prisma.SortOrder
+  tipoHospedaje?: Prisma.SortOrder
+  feeAgencia?: Prisma.SortOrder
   tarifaNetaProveedor?: Prisma.SortOrder
   ivaTarifaProveedor?: Prisma.SortOrder
   comisionAgencia?: Prisma.SortOrder
@@ -632,6 +676,7 @@ export type DetalleServicioAvgOrderByAggregateInput = {
   ivaTarifa?: Prisma.SortOrder
   feePagoTarjetaCredito?: Prisma.SortOrder
   totalVentaAgencia?: Prisma.SortOrder
+  feeAgencia?: Prisma.SortOrder
   tarifaNetaProveedor?: Prisma.SortOrder
   ivaTarifaProveedor?: Prisma.SortOrder
   comisionAgencia?: Prisma.SortOrder
@@ -651,6 +696,8 @@ export type DetalleServicioMaxOrderByAggregateInput = {
   ivaTarifa?: Prisma.SortOrder
   feePagoTarjetaCredito?: Prisma.SortOrder
   totalVentaAgencia?: Prisma.SortOrder
+  tipoHospedaje?: Prisma.SortOrder
+  feeAgencia?: Prisma.SortOrder
   tarifaNetaProveedor?: Prisma.SortOrder
   ivaTarifaProveedor?: Prisma.SortOrder
   comisionAgencia?: Prisma.SortOrder
@@ -672,6 +719,8 @@ export type DetalleServicioMinOrderByAggregateInput = {
   ivaTarifa?: Prisma.SortOrder
   feePagoTarjetaCredito?: Prisma.SortOrder
   totalVentaAgencia?: Prisma.SortOrder
+  tipoHospedaje?: Prisma.SortOrder
+  feeAgencia?: Prisma.SortOrder
   tarifaNetaProveedor?: Prisma.SortOrder
   ivaTarifaProveedor?: Prisma.SortOrder
   comisionAgencia?: Prisma.SortOrder
@@ -687,6 +736,7 @@ export type DetalleServicioSumOrderByAggregateInput = {
   ivaTarifa?: Prisma.SortOrder
   feePagoTarjetaCredito?: Prisma.SortOrder
   totalVentaAgencia?: Prisma.SortOrder
+  feeAgencia?: Prisma.SortOrder
   tarifaNetaProveedor?: Prisma.SortOrder
   ivaTarifaProveedor?: Prisma.SortOrder
   comisionAgencia?: Prisma.SortOrder
@@ -733,6 +783,10 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type NullableEnumTipoHospedajeFieldUpdateOperationsInput = {
+  set?: $Enums.TipoHospedaje | null
+}
+
 export type DetalleServicioCreateWithoutServicioInput = {
   descripcionServicio: string
   codigoReserva: string
@@ -744,6 +798,8 @@ export type DetalleServicioCreateWithoutServicioInput = {
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: $Enums.TipoHospedaje | null
+  feeAgencia?: runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -764,6 +820,8 @@ export type DetalleServicioUncheckedCreateWithoutServicioInput = {
   ivaTarifa: runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: $Enums.TipoHospedaje | null
+  feeAgencia?: runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor: runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -799,6 +857,8 @@ export type DetalleServicioUpdateWithoutServicioInput = {
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.NullableEnumTipoHospedajeFieldUpdateOperationsInput | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -819,6 +879,8 @@ export type DetalleServicioUncheckedUpdateWithoutServicioInput = {
   ivaTarifa?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   feePagoTarjetaCredito?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalVentaAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipoHospedaje?: Prisma.NullableEnumTipoHospedajeFieldUpdateOperationsInput | $Enums.TipoHospedaje | null
+  feeAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   tarifaNetaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   ivaTarifaProveedor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comisionAgencia?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -842,6 +904,8 @@ export type DetalleServicioSelect<ExtArgs extends runtime.Types.Extensions.Inter
   ivaTarifa?: boolean
   feePagoTarjetaCredito?: boolean
   totalVentaAgencia?: boolean
+  tipoHospedaje?: boolean
+  feeAgencia?: boolean
   tarifaNetaProveedor?: boolean
   ivaTarifaProveedor?: boolean
   comisionAgencia?: boolean
@@ -864,6 +928,8 @@ export type DetalleServicioSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   ivaTarifa?: boolean
   feePagoTarjetaCredito?: boolean
   totalVentaAgencia?: boolean
+  tipoHospedaje?: boolean
+  feeAgencia?: boolean
   tarifaNetaProveedor?: boolean
   ivaTarifaProveedor?: boolean
   comisionAgencia?: boolean
@@ -886,6 +952,8 @@ export type DetalleServicioSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   ivaTarifa?: boolean
   feePagoTarjetaCredito?: boolean
   totalVentaAgencia?: boolean
+  tipoHospedaje?: boolean
+  feeAgencia?: boolean
   tarifaNetaProveedor?: boolean
   ivaTarifaProveedor?: boolean
   comisionAgencia?: boolean
@@ -908,6 +976,8 @@ export type DetalleServicioSelectScalar = {
   ivaTarifa?: boolean
   feePagoTarjetaCredito?: boolean
   totalVentaAgencia?: boolean
+  tipoHospedaje?: boolean
+  feeAgencia?: boolean
   tarifaNetaProveedor?: boolean
   ivaTarifaProveedor?: boolean
   comisionAgencia?: boolean
@@ -916,7 +986,7 @@ export type DetalleServicioSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DetalleServicioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "servicioId" | "descripcionServicio" | "codigoReserva" | "ciudad" | "pais" | "fechaIngreso" | "fechaSalida" | "tarifaNeta" | "ivaTarifa" | "feePagoTarjetaCredito" | "totalVentaAgencia" | "tarifaNetaProveedor" | "ivaTarifaProveedor" | "comisionAgencia" | "totalPagado" | "createdAt" | "updatedAt", ExtArgs["result"]["detalleServicio"]>
+export type DetalleServicioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "servicioId" | "descripcionServicio" | "codigoReserva" | "ciudad" | "pais" | "fechaIngreso" | "fechaSalida" | "tarifaNeta" | "ivaTarifa" | "feePagoTarjetaCredito" | "totalVentaAgencia" | "tipoHospedaje" | "feeAgencia" | "tarifaNetaProveedor" | "ivaTarifaProveedor" | "comisionAgencia" | "totalPagado" | "createdAt" | "updatedAt", ExtArgs["result"]["detalleServicio"]>
 export type DetalleServicioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   servicio?: boolean | Prisma.ServicioDefaultArgs<ExtArgs>
 }
@@ -945,6 +1015,8 @@ export type $DetalleServicioPayload<ExtArgs extends runtime.Types.Extensions.Int
     ivaTarifa: runtime.Decimal
     feePagoTarjetaCredito: runtime.Decimal
     totalVentaAgencia: runtime.Decimal
+    tipoHospedaje: $Enums.TipoHospedaje | null
+    feeAgencia: runtime.Decimal
     tarifaNetaProveedor: runtime.Decimal
     ivaTarifaProveedor: runtime.Decimal
     comisionAgencia: runtime.Decimal
@@ -1387,6 +1459,8 @@ export interface DetalleServicioFieldRefs {
   readonly ivaTarifa: Prisma.FieldRef<"DetalleServicio", 'Decimal'>
   readonly feePagoTarjetaCredito: Prisma.FieldRef<"DetalleServicio", 'Decimal'>
   readonly totalVentaAgencia: Prisma.FieldRef<"DetalleServicio", 'Decimal'>
+  readonly tipoHospedaje: Prisma.FieldRef<"DetalleServicio", 'TipoHospedaje'>
+  readonly feeAgencia: Prisma.FieldRef<"DetalleServicio", 'Decimal'>
   readonly tarifaNetaProveedor: Prisma.FieldRef<"DetalleServicio", 'Decimal'>
   readonly ivaTarifaProveedor: Prisma.FieldRef<"DetalleServicio", 'Decimal'>
   readonly comisionAgencia: Prisma.FieldRef<"DetalleServicio", 'Decimal'>

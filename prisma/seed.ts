@@ -45,7 +45,6 @@ const CANALES_VENTA = [
   "KONTROL_TRAVEL",
   "KIU_TRAVEL",
   "NDC",
-  "OTROS",
 ] as const;
 
 // -------------------------------------------------------
@@ -451,8 +450,13 @@ async function main() {
         ? randomItem(["EFECTIVO", "TRANSFERENCIA"] as const)
         : null;
 
-    const creditoAgencia =
-      formaPago === "CREDITO_AGENCIA" ? randomItem([3, 8, 15, 30]) : null;
+    const fechaPagoCreditoAgencia =
+      formaPago === "CREDITO_AGENCIA"
+        ? randomDate(
+            new Date(),
+            new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+          )
+        : null;
 
     const numeroTarjeta =
       formaPago === "TARJETA_CREDITO" ? faker.finance.creditCardNumber() : null;
@@ -509,7 +513,7 @@ async function main() {
         tipoCash,
         numeroTarjeta,
         numeroAprobacion,
-        creditoAgencia,
+        fechaPagoCreditoAgencia,
 
         proyectoFCDS:
           Math.random() > 0.5 ? `FCDS-${faker.string.numeric(4)}` : null,
@@ -655,7 +659,11 @@ async function main() {
 
           numeroTiqueteRevision: revision ? faker.string.numeric(13) : null,
 
-          clase: randomItem(["E", "B", "M", "Y", "J"] as const),
+          clase: randomItem([
+            "ECONOMICA",
+            "PREMIUM_ECONOMY",
+            "EJECUTIVA",
+          ] as const),
 
           tarifaNeta: decimal(tarifaNeta),
           ivaTarifa: decimal(ivaTarifa),

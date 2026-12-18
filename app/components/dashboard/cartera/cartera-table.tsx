@@ -6,7 +6,6 @@ import {
   getEstadoStyles,
   getTiposStyles,
 } from "@/libs/helpers";
-import { getActions } from "@/libs/helpers";
 import { Servicios } from "@/types";
 import { TableFilterValues } from "@/types";
 import Pagination from "@/app/components/dashboard/ui/pagination";
@@ -26,7 +25,7 @@ export default function CarteraTable({ role }: Props) {
     fechaHasta: "",
     tipo: "",
     estado: "",
-    creditoAgencia: "",
+    fechaPagoCreditoAgencia: "",
   };
   const [servicios, setServicios] = useState<Servicios[]>([]);
   const [pagination, setPagination] = useState<PaginationType>({
@@ -79,8 +78,8 @@ export default function CarteraTable({ role }: Props) {
         params.set("fechaHasta", filters.fechaHasta);
       }
 
-      if (filters.creditoAgencia) {
-        params.set("creditoAgencia", filters.creditoAgencia);
+      if (filters.fechaPagoCreditoAgencia) {
+        params.set("fechaPagoCreditoAgencia", filters.fechaPagoCreditoAgencia);
       }
 
       const response = await fetch(`/api/cartera?${params.toString()}`);
@@ -155,7 +154,7 @@ export default function CarteraTable({ role }: Props) {
         </div>
 
         <TableFilters
-          filters={["date", "credito"]}
+          filters={["date", "fechaPago"]}
           search={search}
           onSearchChange={setSearch}
           values={filters}
@@ -175,7 +174,7 @@ export default function CarteraTable({ role }: Props) {
                   Nombre cliente
                 </th>
                 <th className="px-4 pt-4 pb-2 font-inter text-sm font-bold text-fifth-gray md:w-18 3xl:w-auto">
-                  Crédito
+                  Fecha de pago
                 </th>
                 <th className="px-4 pt-4 pb-2 font-inter text-sm font-bold text-fifth-gray md:w-20 3xl:w-auto">
                   Fecha de emisión
@@ -237,7 +236,11 @@ export default function CarteraTable({ role }: Props) {
                         {servicio.cliente.nombre}
                       </td>
                       <td className="px-4 py-2 font-inter text-sm text-fifth-gray">
-                        {servicio.creditoAgencia} días
+                        {servicio.fechaPagoCreditoAgencia
+                          ? new Date(
+                              `${servicio.fechaPagoCreditoAgencia.slice(0, 10)}T00:00:00`,
+                            ).toLocaleDateString("es-CO")
+                          : "—"}
                       </td>
                       <td className="px-4 py-2 font-inter text-sm text-fifth-gray ">
                         {new Date(servicio.fechaEmision).toLocaleDateString(

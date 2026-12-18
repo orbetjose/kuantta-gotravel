@@ -12,17 +12,6 @@ interface CarteraCliente {
   estado: "VENCIDO" | "PENDIENTE";
 }
 
-
-
-// Sumar días calendario a una fecha YYYY-MM-DD
-function sumarDias(fecha: string, dias: number): string {
-  const [anio, mes, dia] = fecha.split("-").map(Number);
-
-  const resultado = new Date(Date.UTC(anio, mes - 1, dia + dias));
-
-  return resultado.toISOString().slice(0, 10);
-}
-
 export async function GET() {
   try {
     // Autenticación y permisos
@@ -48,7 +37,7 @@ export async function GET() {
       where: {
         formaPago: TipoPago.CREDITO_AGENCIA,
         pagadoCliente: false,
-        creditoAgencia: {
+        fechaPagoCreditoAgencia: {
           not: null,
         },
         estado: {
@@ -59,7 +48,7 @@ export async function GET() {
         id: true,
         clienteId: true,
         createdAt: true,
-        creditoAgencia: true,
+        fechaPagoCreditoAgencia: true,
 
         cliente: {
           select: {
@@ -90,7 +79,7 @@ export async function GET() {
     >();
 
     for (const servicio of servicios) {
-      if (servicio.creditoAgencia === null) continue;
+      if (!servicio.fechaPagoCreditoAgencia) continue;
 
       // Obtener monto del crédito
       const monto = Number(
@@ -102,12 +91,7 @@ export async function GET() {
       if (monto <= 0) continue;
 
       // Calcular fecha de vencimiento
-      const fechaRegistro = obtenerFecha(servicio.createdAt);
-
-      const fechaVencimiento = sumarDias(
-        fechaRegistro,
-        servicio.creditoAgencia,
-      );
+      const fechaVencimiento = obtenerFecha(servicio.fechaPagoCreditoAgencia);
 
       const vencido = fechaVencimiento < hoy;
 

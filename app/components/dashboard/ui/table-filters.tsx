@@ -154,29 +154,26 @@ export default function TableFilters({
           </div>
         )}
 
-        {filters.includes("credito") && (
-          <div className="flex flex-col gap-1 w-full">
-            <label
-              htmlFor="credito"
-              className="text-sm font-bold font-inter text-fifth-gray"
-            >
-              Días de crédito
-            </label>
+{filters.includes("fechaPago") && (
+  <div className="flex flex-col gap-1 w-full">
+    <label
+      htmlFor="fechaPagoCreditoAgencia"
+      className="text-sm font-bold font-inter text-fifth-gray"
+    >
+      Fecha de pago
+    </label>
 
-            <select
-              id="credito"
-              value={values.creditoAgencia}
-              onChange={(e) => updateFilter("creditoAgencia", e.target.value)}
-              className="h-10 min-w-40 rounded-lg border border-gray-300 bg-inputs px-3 font-inter text-sm text-fifth-gray"
-            >
-              <option value="">Todos</option>
-              <option value="3">3</option>
-              <option value="8">8</option>
-              <option value="15">15</option>
-              <option value="30">30</option>
-            </select>
-          </div>
-        )}
+    <input
+      id="fechaPagoCreditoAgencia"
+      type="date"
+      value={values.fechaPagoCreditoAgencia}
+      onChange={(e) =>
+        updateFilter("fechaPagoCreditoAgencia", e.target.value)
+      }
+      className="h-10 min-w-40 rounded-lg border border-gray-300 bg-inputs px-3 font-inter text-sm text-fifth-gray"
+    />
+  </div>
+)}
       </div>
     </div>
   );
